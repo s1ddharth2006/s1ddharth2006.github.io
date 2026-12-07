@@ -5,9 +5,9 @@ window.LEETCODE_STATIC_DATA = {
   "easySolved": 100,
   "mediumSolved": 28,
   "hardSolved": 3,
-  "ranking": 1411068,
+  "ranking": 1371950,
   "activeDays": 53,
-  "lastUpdated": "2026-12-06T04:38:04Z",
+  "lastUpdated": "2026-12-07T04:56:13Z",
   "submissionCalendar": {
     "1768867200": 14,
     "1768953600": 24,
