@@ -7,7 +7,7 @@ window.LEETCODE_STATIC_DATA = {
   "hardSolved": 4,
   "ranking": 1168050,
   "activeDays": 63,
-  "lastUpdated": "2026-12-25T18:12:53Z",
+  "lastUpdated": "2026-12-25T18:48:48Z",
   "submissionCalendar": {
     "1768867200": 14,
     "1768953600": 24,
