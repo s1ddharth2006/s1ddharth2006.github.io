@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+        <title>Can AI Understand Tanglish? — Siddharth C</title>
+        <meta name="description" content="Why Tamil typed in English letters trips up language models, and how MozhiAI approaches it." />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="Siddharth C" />
+        <meta name="theme-color" content="#0b0a09" />
+        <link rel="canonical" href="https://s1ddharth2006.github.io/posts/can-ai-understand-tanglish.html" />
+
+        <!-- Open Graph -->
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content="Can AI Understand Tanglish? — Siddharth C" />
+        <meta property="og:description" content="Why Tamil typed in English letters trips up language models, and how MozhiAI approaches it." />
+        <meta property="og:url" content="https://s1ddharth2006.github.io/posts/can-ai-understand-tanglish.html" />
+        <meta property="og:image" content="https://s1ddharth2006.github.io/apple-touch-icon.png" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+        <script>
+            document.documentElement.classList.add("js");
+            if (sessionStorage.getItem("pageTransition")) {
+                document.documentElement.classList.add("page-entering");
+                sessionStorage.removeItem("pageTransition");
+            }
+        </script>
+        <link rel="stylesheet" href="../styles.css" />
+    </head>
+
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-header">
+            <nav class="nav shell" aria-label="Primary navigation">
+                <a href="../index.html" class="brand" aria-label="Home">
+                    <span class="brand-mark" aria-hidden="true">
+                        <img
+                            src="../assets/brand-logo.webp"
+                            alt="Siddharth C"
+                            width="38"
+                            height="38"
+                            loading="eager"
+                        />
+                    </span>
+                    <span>Siddharth C</span>
+                </a>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#projects">Projects</a></li>
+                    <li><a href="../index.html#skills">Stack</a></li>
+                    <li><a href="../index.html#github">GitHub</a></li>
+                    <li><a href="../index.html#leetcode">LeetCode</a></li>
+                    <li><a href="../index.html#interests">Interests</a></li>
+                    <li><a class="active" href="../blog.html">Blog</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a
+                        class="resume-mini"
+                        href="../files/siddharth-c-resume.pdf"
+                        download="Siddharth-C-Resume.pdf"
+                        >Resume ↓</a
+                    >
+                    <button
+                        class="menu-button"
+                        id="menuButton"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="navLinks"
+                    >
+                        Menu
+                    </button>
+                </div>
+            </nav>
+        </header>
+        <main id="main">
+            <article class="shell article">
+                <a class="article-back" href="../blog.html">← All notes</a>
+                <p class="article-meta"><time datetime="2026-08-18">Aug 18, 2026</time></p>
+                <h1>Can AI Understand Tanglish?</h1>
+                <p class="article-lede">Why Tamil typed in English letters trips up language models, and how MozhiAI approaches it.</p>
+                <div class="featured-meta">
+                    <span class="tag">AI</span>
+                    <span class="tag">NLP</span>
+                </div>
+
+                <div class="article-body">
+<p>Many Tamil speakers type like this:</p>
+<pre><code>Naalaikku meeting irukku, marakkaadha!
+(There's a meeting tomorrow, don't forget!)</code></pre>
+<p>That is Tanglish: Tamil grammar and vocabulary in Latin letters, with English words mixed in. People read it without effort. For software it is awkward, because it looks like English and isn’t.</p>
+
+<h2>Three things that make it hard</h2>
+<ul>
+    <li><strong>There is no standard spelling.</strong> The Tamil word for “how”, எப்படி, can be typed <code>eppadi</code>, <code>epdi</code> or <code>yepdi</code>. All are normal, and a system that matches exact words sees three different ones.</li>
+    <li><strong>Tokenizers split it badly.</strong> Language models read text in sub-word pieces learned from their training data. Common English words often survive whole, while romanised Tamil tends to break into fragments that carry little meaning alone.</li>
+    <li><strong>Languages switch mid-sentence.</strong> “Meeting” above is English, but the sentence around it is Tamil. Detecting one language per message is the wrong model of what is happening.</li>
+</ul>
+
+<h2>What MozhiAI does</h2>
+<p><a href="https://github.com/s1ddharth2006/MozhiAI" target="_blank" rel="noreferrer">MozhiAI</a> is a chatbot that accepts Tamil script and Tanglish, and replies in Tamil. It has no separate transliteration step. The message goes to a large language model as typed, with instructions to understand both forms and answer in natural modern Tamil.</p>
+<p>Two parts around the model matter as much as the model:</p>
+<ul>
+    <li><strong>Memory.</strong> The last 12 messages go along with each new one. Short Tanglish messages are often ambiguous alone, and the earlier conversation can settle the meaning.</li>
+    <li><strong>A web reader.</strong> Give it a link and it extracts the page’s title, headings and text, so English pages can be made accessible in Tamil.</li>
+</ul>
+<p>I built it with Emergent, an agentic app builder. The idea, scope and prompt design are mine, and the implementation was generated under my direction.</p>
+
+<h2>So, can it?</h2>
+<p>Often, yes, but “it replied sensibly” is not a measurement. The proper test would be a set of Tanglish messages with several spellings of each, checked for whether the answer stays the same. Regional variation in Tamil makes that harder still, and it is on the project’s list of future improvements.</p>
+                </div>
+
+                <nav class="article-next" aria-label="More notes">
+                    <a class="tiny-link" href="../blog.html">← All notes</a>
+                    <a class="tiny-link" href="building-documind.html">Next: Building Documind: Document Intelligence Without Heavy LLMs →</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="footer">
+            <div class="shell">
+                <p>© <span id="year"></span> Built by Siddharth C</p>
+                <p>Intelligent Systems · Python & ML</p>
+            </div>
+        </footer>
+
+        <script src="../js/site.js"></script>
+    </body>
+</html>

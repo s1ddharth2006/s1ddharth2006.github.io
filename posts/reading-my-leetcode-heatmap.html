@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+        <title>Reading My LeetCode Heatmap — Siddharth C</title>
+        <meta name="description" content="What a year of green squares says about how I practise, and how this site keeps the grid up to date by itself." />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="Siddharth C" />
+        <meta name="theme-color" content="#0b0a09" />
+        <link rel="canonical" href="https://s1ddharth2006.github.io/posts/reading-my-leetcode-heatmap.html" />
+
+        <!-- Open Graph -->
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content="Reading My LeetCode Heatmap — Siddharth C" />
+        <meta property="og:description" content="What a year of green squares says about how I practise, and how this site keeps the grid up to date by itself." />
+        <meta property="og:url" content="https://s1ddharth2006.github.io/posts/reading-my-leetcode-heatmap.html" />
+        <meta property="og:image" content="https://s1ddharth2006.github.io/apple-touch-icon.png" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+        <script>
+            document.documentElement.classList.add("js");
+            if (sessionStorage.getItem("pageTransition")) {
+                document.documentElement.classList.add("page-entering");
+                sessionStorage.removeItem("pageTransition");
+            }
+        </script>
+        <link rel="stylesheet" href="../styles.css" />
+    </head>
+
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-header">
+            <nav class="nav shell" aria-label="Primary navigation">
+                <a href="../index.html" class="brand" aria-label="Home">
+                    <span class="brand-mark" aria-hidden="true">
+                        <img
+                            src="../assets/brand-logo.webp"
+                            alt="Siddharth C"
+                            width="38"
+                            height="38"
+                            loading="eager"
+                        />
+                    </span>
+                    <span>Siddharth C</span>
+                </a>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#projects">Projects</a></li>
+                    <li><a href="../index.html#skills">Stack</a></li>
+                    <li><a href="../index.html#github">GitHub</a></li>
+                    <li><a href="../index.html#leetcode">LeetCode</a></li>
+                    <li><a href="../index.html#interests">Interests</a></li>
+                    <li><a class="active" href="../blog.html">Blog</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a
+                        class="resume-mini"
+                        href="../files/siddharth-c-resume.pdf"
+                        download="Siddharth-C-Resume.pdf"
+                        >Resume ↓</a
+                    >
+                    <button
+                        class="menu-button"
+                        id="menuButton"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="navLinks"
+                    >
+                        Menu
+                    </button>
+                </div>
+            </nav>
+        </header>
+        <main id="main">
+            <article class="shell article">
+                <a class="article-back" href="../blog.html">← All notes</a>
+                <p class="article-meta"><time datetime="2026-12-25">Dec 25, 2026</time></p>
+                <h1>Reading My LeetCode Heatmap</h1>
+                <p class="article-lede">What a year of green squares says about how I practise, and how this site keeps the grid up to date by itself.</p>
+                <div class="featured-meta">
+                    <span class="tag">LeetCode</span>
+                    <span class="tag">Build Logs</span>
+                </div>
+
+                <div class="article-body">
+<div class="article-stats">
+    <div class="stat-card"><span class="stat-number" data-stat="lc-total">156</span><span class="stat-label">Problems solved</span></div>
+    <div class="stat-card"><span class="stat-number" data-stat="lc-active">63</span><span class="stat-label">Days active in the past year</span></div>
+    <div class="stat-card"><span class="stat-number" data-stat="lc-submissions">529</span><span class="stat-label">Submissions in the past year</span></div>
+</div>
+<p>Those three numbers are live. The rest of this note describes the grid as it stood on December 25, 2026.</p>
+
+<h2>The gap is the most honest part</h2>
+<p>I was active on four days in January, one in March and one in April. February, May, June and July are completely empty. Then August has 16 active days, and every month since has at least five.</p>
+<div class="article-table"><table>
+    <thead><tr><th>Month (2026)</th><th>Active days</th><th>Submissions</th></tr></thead>
+    <tbody>
+        <tr><td>January to July</td><td>6</td><td>67</td></tr>
+        <tr><td>August</td><td>16</td><td>135</td></tr>
+        <tr><td>September</td><td>13</td><td>86</td></tr>
+        <tr><td>October</td><td>10</td><td>98</td></tr>
+        <tr><td>November</td><td>5</td><td>19</td></tr>
+        <tr><td>December, to the 25th</td><td>13</td><td>124</td></tr>
+    </tbody>
+</table></div>
+<p>A total hides this. “156 solved” sounds like steady work through the year, but 57 of my 63 active days came after the start of August.</p>
+
+<h2>Difficulty tells the second half</h2>
+<p>The split is 110 Easy, 42 Medium and 4 Hard, so about seven in ten are Easy. Easy problems are where I learned the shapes: hash maps, two pointers, binary search. The number I want to move next is Medium.</p>
+
+<h2>How the grid updates itself</h2>
+<p>This site is static, with no server behind it, so the trackers on the homepage use three layers:</p>
+<ol>
+    <li><strong>A bundled snapshot.</strong> The page always has data to draw, even offline.</li>
+    <li><strong>A daily GitHub Action.</strong> A Python script asks LeetCode’s GraphQL endpoint for my solved counts and submission calendar, then commits the result as JSON.</li>
+    <li><strong>A live request.</strong> When you open the page, the browser asks a public API for the current numbers and redraws the grid if they are newer.</li>
+</ol>
+<p>If any layer fails, the one before it stays on screen. The GitHub contribution grid works the same way, reading the public contribution graph on my profile.</p>
+<p>LeetCode returns the calendar as Unix timestamps mapped to submission counts, so drawing it is mostly turning seconds into dates:</p>
+<pre><code>const days = {};
+for (const [seconds, count] of Object.entries(calendar)) {
+    const date = new Date(seconds * 1000).toISOString().slice(0, 10);
+    days[date] = (days[date] || 0) + count;
+}</code></pre>
+<p>Everything stays in UTC on purpose. Mixing in local time can shift a square to the wrong day.</p>
+<p>You can see the <a href="../index.html#leetcode">LeetCode grid</a> and the <a href="../index.html#github">GitHub grid</a> on the homepage, or visit <a href="https://leetcode.com/u/Programmer_Sid/" target="_blank" rel="noreferrer">my LeetCode profile</a>.</p>
+                </div>
+
+                <nav class="article-next" aria-label="More notes">
+                    <a class="tiny-link" href="../blog.html">← All notes</a>
+                    <a class="tiny-link" href="inside-cinemind.html">Next: Inside CineMind: Recommending Movies With TF-IDF →</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="footer">
+            <div class="shell">
+                <p>© <span id="year"></span> Built by Siddharth C</p>
+                <p>Intelligent Systems · Python & ML</p>
+            </div>
+        </footer>
+
+        <script src="../js/site.js"></script>
+        <script src="../js/heatmap.js"></script>
+        <script src="../data/github-data.js"></script>
+        <script src="../data/leetcode-data.js"></script>
+        <script src="../js/stats.js"></script>
+    </body>
+</html>

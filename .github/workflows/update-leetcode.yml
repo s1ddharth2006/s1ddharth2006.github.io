@@ -1,4 +1,4 @@
-name: Sync LeetCode Stats
+name: Sync LeetCode and GitHub Stats
 
 on:
   schedule:
@@ -6,12 +6,17 @@ on:
     - cron: '0 0 * * *'
   workflow_dispatch: # Allows manual one-click trigger anytime from GitHub Actions tab
   push:
+    branches: [main]
     paths:
       - 'scripts/sync_leetcode.py'
+      - 'scripts/sync_github.py'
       - '.github/workflows/update-leetcode.yml'
 
 permissions:
   contents: write
+
+concurrency:
+  group: sync-stats
 
 jobs:
   sync:
@@ -26,18 +31,24 @@ jobs:
         with:
           python-version: '3.11'
 
+      # One source being down must not block the other from updating.
       - name: Fetch latest LeetCode stats
+        continue-on-error: true
         run: python scripts/sync_leetcode.py
+
+      - name: Fetch latest GitHub contributions
+        continue-on-error: true
+        run: python scripts/sync_github.py
 
       - name: Commit and push changes if updated
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/leetcode.json data/leetcode-data.js
+          git add data/
           if git diff --staged --quiet; then
-            echo "No changes detected in LeetCode statistics."
+            echo "No changes detected in statistics."
           else
-            git commit -m "chore(data): sync latest LeetCode stats"
-            git pull --rebase origin main || true
+            git commit -m "chore(data): sync latest LeetCode and GitHub stats"
+            git pull --rebase origin main
             git push
           fi

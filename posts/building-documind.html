@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+        <title>Building Documind: Document Intelligence Without Heavy LLMs — Siddharth C</title>
+        <meta name="description" content="Classifying and searching documents with PyMuPDF, TF-IDF and logistic regression, and what the accuracy score really means." />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="Siddharth C" />
+        <meta name="theme-color" content="#0b0a09" />
+        <link rel="canonical" href="https://s1ddharth2006.github.io/posts/building-documind.html" />
+
+        <!-- Open Graph -->
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content="Building Documind: Document Intelligence Without Heavy LLMs — Siddharth C" />
+        <meta property="og:description" content="Classifying and searching documents with PyMuPDF, TF-IDF and logistic regression, and what the accuracy score really means." />
+        <meta property="og:url" content="https://s1ddharth2006.github.io/posts/building-documind.html" />
+        <meta property="og:image" content="https://s1ddharth2006.github.io/apple-touch-icon.png" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+        <script>
+            document.documentElement.classList.add("js");
+            if (sessionStorage.getItem("pageTransition")) {
+                document.documentElement.classList.add("page-entering");
+                sessionStorage.removeItem("pageTransition");
+            }
+        </script>
+        <link rel="stylesheet" href="../styles.css" />
+    </head>
+
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-header">
+            <nav class="nav shell" aria-label="Primary navigation">
+                <a href="../index.html" class="brand" aria-label="Home">
+                    <span class="brand-mark" aria-hidden="true">
+                        <img
+                            src="../assets/brand-logo.webp"
+                            alt="Siddharth C"
+                            width="38"
+                            height="38"
+                            loading="eager"
+                        />
+                    </span>
+                    <span>Siddharth C</span>
+                </a>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#projects">Projects</a></li>
+                    <li><a href="../index.html#skills">Stack</a></li>
+                    <li><a href="../index.html#github">GitHub</a></li>
+                    <li><a href="../index.html#leetcode">LeetCode</a></li>
+                    <li><a href="../index.html#interests">Interests</a></li>
+                    <li><a class="active" href="../blog.html">Blog</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a
+                        class="resume-mini"
+                        href="../files/siddharth-c-resume.pdf"
+                        download="Siddharth-C-Resume.pdf"
+                        >Resume ↓</a
+                    >
+                    <button
+                        class="menu-button"
+                        id="menuButton"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="navLinks"
+                    >
+                        Menu
+                    </button>
+                </div>
+            </nav>
+        </header>
+        <main id="main">
+            <article class="shell article">
+                <a class="article-back" href="../blog.html">← All notes</a>
+                <p class="article-meta"><time datetime="2026-05-24">May 24, 2026</time></p>
+                <h1>Building Documind: Document Intelligence Without Heavy LLMs</h1>
+                <p class="article-lede">Classifying and searching documents with PyMuPDF, TF-IDF and logistic regression, and what the accuracy score really means.</p>
+                <div class="featured-meta">
+                    <span class="tag">ML</span>
+                    <span class="tag">NLP</span>
+                    <span class="tag">Build Logs</span>
+                </div>
+
+                <div class="article-body">
+<p><a href="https://github.com/s1ddharth2006/Documind" target="_blank" rel="noreferrer">Documind</a> takes a PDF or text file and tells you what kind of document it is, what it is about, and where a topic appears in it. It does this without calling an LLM API, so documents don’t have to be sent to an outside model.</p>
+
+<h2>The pipeline</h2>
+<ol>
+    <li><strong>Extract.</strong> PyMuPDF pulls out text, metadata and layout. Corrupt files, password-protected files and image-only scans are handled as expected cases rather than crashes.</li>
+    <li><strong>Clean.</strong> Text is normalised and split into paragraphs that remember their page number.</li>
+    <li><strong>Classify.</strong> TF-IDF features feed a logistic regression model with six categories: Technology, Business, Education, Finance, Sports and News.</li>
+    <li><strong>Search.</strong> The query becomes a vector in the same space as the paragraphs, and cosine similarity ranks them.</li>
+</ol>
+<p>The page number from step two is what makes step four useful. A search result can say where in the document it came from.</p>
+
+<h2>Reading the score carefully</h2>
+<p>The classifier reaches 86.7% accuracy on an 80/20 split. That sounds good, but the dataset has only 72 examples, so the test set is 15 documents. The score means 13 right and 2 wrong. One more mistake would drop it to 80%.</p>
+<p>The per-class scores say more:</p>
+<div class="article-table"><table>
+    <thead><tr><th>Category</th><th>F1 score</th></tr></thead>
+    <tbody>
+        <tr><td>Technology, Sports, Education</td><td>1.00</td></tr>
+        <tr><td>News</td><td>0.86</td></tr>
+        <tr><td>Finance, Business</td><td>0.67</td></tr>
+    </tbody>
+</table></div>
+<p>Finance and Business share much of their vocabulary, and TF-IDF only sees vocabulary. More data is the first fix, before any change of model.</p>
+
+<h2>What you give up, and what you get</h2>
+<p>TF-IDF search won’t connect “car” with “vehicle”, and it can’t summarise or answer questions. In return, the pipeline runs on an ordinary computer with no per-request cost, and you can look at the exact terms behind each result. For sorting and searching documents, that is often a fair trade.</p>
+<p>The code, tests and sample documents are on <a href="https://github.com/s1ddharth2006/Documind" target="_blank" rel="noreferrer">GitHub</a>.</p>
+                </div>
+
+                <nav class="article-next" aria-label="More notes">
+                    <a class="tiny-link" href="../blog.html">← All notes</a>
+                    <a class="tiny-link" href="out-of-order.html">Next: OUT OF ORDER →</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="footer">
+            <div class="shell">
+                <p>© <span id="year"></span> Built by Siddharth C</p>
+                <p>Intelligent Systems · Python & ML</p>
+            </div>
+        </footer>
+
+        <script src="../js/site.js"></script>
+    </body>
+</html>

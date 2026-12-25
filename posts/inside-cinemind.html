@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+        <title>Inside CineMind: Recommending Movies With TF-IDF — Siddharth C</title>
+        <meta name="description" content="How 4,803 films become vectors, why the director counts twice, and how every match explains itself." />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="Siddharth C" />
+        <meta name="theme-color" content="#0b0a09" />
+        <link rel="canonical" href="https://s1ddharth2006.github.io/posts/inside-cinemind.html" />
+
+        <!-- Open Graph -->
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content="Inside CineMind: Recommending Movies With TF-IDF — Siddharth C" />
+        <meta property="og:description" content="How 4,803 films become vectors, why the director counts twice, and how every match explains itself." />
+        <meta property="og:url" content="https://s1ddharth2006.github.io/posts/inside-cinemind.html" />
+        <meta property="og:image" content="https://s1ddharth2006.github.io/apple-touch-icon.png" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+        <script>
+            document.documentElement.classList.add("js");
+            if (sessionStorage.getItem("pageTransition")) {
+                document.documentElement.classList.add("page-entering");
+                sessionStorage.removeItem("pageTransition");
+            }
+        </script>
+        <link rel="stylesheet" href="../styles.css" />
+    </head>
+
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-header">
+            <nav class="nav shell" aria-label="Primary navigation">
+                <a href="../index.html" class="brand" aria-label="Home">
+                    <span class="brand-mark" aria-hidden="true">
+                        <img
+                            src="../assets/brand-logo.webp"
+                            alt="Siddharth C"
+                            width="38"
+                            height="38"
+                            loading="eager"
+                        />
+                    </span>
+                    <span>Siddharth C</span>
+                </a>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#projects">Projects</a></li>
+                    <li><a href="../index.html#skills">Stack</a></li>
+                    <li><a href="../index.html#github">GitHub</a></li>
+                    <li><a href="../index.html#leetcode">LeetCode</a></li>
+                    <li><a href="../index.html#interests">Interests</a></li>
+                    <li><a class="active" href="../blog.html">Blog</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a
+                        class="resume-mini"
+                        href="../files/siddharth-c-resume.pdf"
+                        download="Siddharth-C-Resume.pdf"
+                        >Resume ↓</a
+                    >
+                    <button
+                        class="menu-button"
+                        id="menuButton"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="navLinks"
+                    >
+                        Menu
+                    </button>
+                </div>
+            </nav>
+        </header>
+        <main id="main">
+            <article class="shell article">
+                <a class="article-back" href="../blog.html">← All notes</a>
+                <p class="article-meta"><time datetime="2026-12-25">Dec 25, 2026</time></p>
+                <h1>Inside CineMind: Recommending Movies With TF-IDF</h1>
+                <p class="article-lede">How 4,803 films become vectors, why the director counts twice, and how every match explains itself.</p>
+                <div class="featured-meta">
+                    <span class="tag">ML</span>
+                    <span class="tag">NLP</span>
+                    <span class="tag">Build Logs</span>
+                </div>
+
+                <div class="article-body">
+<p><a href="https://github.com/s1ddharth2006/CineMind" target="_blank" rel="noreferrer">CineMind</a> is a content-based movie recommender. Pick a film and it returns the ten most similar ones, using only what is known about the films themselves. It needs no ratings and no user history, so a film nobody has rated can still be recommended.</p>
+
+<h2>Turning a film into text</h2>
+<p>The data is the TMDB 5000 set, which leaves 4,803 films. For each one I build a single string of tags:</p>
+<pre><code>tags = overview + 2 × genres + keywords + top 4 cast + 2 × director</code></pre>
+<p>Two small choices do a lot of work here.</p>
+<ul>
+    <li><strong>Names lose their spaces.</strong> <code>Christopher Nolan</code> becomes <code>ChristopherNolan</code>. Otherwise every Christopher in the dataset would look slightly related.</li>
+    <li><strong>Genres and director appear twice.</strong> Repeating a term raises its frequency, which is a simple way to say “this matters more” without a custom weighting scheme.</li>
+</ul>
+
+<h2>From text to similarity</h2>
+<p>Scikit-learn’s <code>TfidfVectorizer</code> turns the tags into vectors:</p>
+<pre><code>TfidfVectorizer(max_features=5000, stop_words="english", ngram_range=(1, 2))</code></pre>
+<p>TF-IDF gives weight to terms that are common in one film but rare across the rest. Cosine similarity then compares the direction of two vectors, so a long plot summary has no advantage over a short one.</p>
+
+<h2>Doing the slow part once</h2>
+<p>Comparing every film with every other means more than 23 million scores. Almost none are ever shown, so the build script keeps only the top 50 matches per film and saves them. At run time a recommendation is a dictionary lookup, not a matrix calculation.</p>
+
+<h2>Showing the reason</h2>
+<p>A bare “87% match” asks for trust. CineMind compares the two films and says what they share: the director, genres or cast. If none of those overlap, it says the link comes from plot and keywords.</p>
+
+<h2>Where it falls short</h2>
+<p>TF-IDF matches words, not meaning. Two films about grief that describe it in different words will look unrelated. The system also knows nothing about taste, because it only knows films. Sentence embeddings would be a natural way to tackle the first problem, and ratings data the second.</p>
+<p>The code is on <a href="https://github.com/s1ddharth2006/CineMind" target="_blank" rel="noreferrer">GitHub</a>.</p>
+                </div>
+
+                <nav class="article-next" aria-label="More notes">
+                    <a class="tiny-link" href="../blog.html">← All notes</a>
+                    <a class="tiny-link" href="can-ai-understand-tanglish.html">Next: Can AI Understand Tanglish? →</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="footer">
+            <div class="shell">
+                <p>© <span id="year"></span> Built by Siddharth C</p>
+                <p>Intelligent Systems · Python & ML</p>
+            </div>
+        </footer>
+
+        <script src="../js/site.js"></script>
+    </body>
+</html>

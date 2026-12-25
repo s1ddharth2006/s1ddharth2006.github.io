@@ -44,10 +44,10 @@
         <meta property="og:url" content="https://s1ddharth2006.github.io/" />
         <meta
             property="og:image"
-            content="apple-touch-icon.png"
+            content="https://s1ddharth2006.github.io/apple-touch-icon.png"
         />
-        <meta property="og:image:width" content="512" />
-        <meta property="og:image:height" content="512" />
+        <meta property="og:image:width" content="180" />
+        <meta property="og:image:height" content="180" />
         <meta
             property="og:image:alt"
             content="Siddharth C — AI/ML Developer"
@@ -61,7 +61,7 @@
         />
         <meta
             name="twitter:image"
-            content="apple-touch-icon.png"
+            content="https://s1ddharth2006.github.io/apple-touch-icon.png"
         />
 
         <script type="application/ld+json">
@@ -80,21 +80,13 @@
         </script>
 
         <script>
-            if (sessionStorage.getItem("fromBlogToIndex") === "true") {
-                document.documentElement.classList.add("from-blog");
-                sessionStorage.removeItem("fromBlogToIndex");
+            document.documentElement.classList.add("js");
+            if (sessionStorage.getItem("pageTransition")) {
+                document.documentElement.classList.add("page-entering");
+                sessionStorage.removeItem("pageTransition");
             }
         </script>
-        <link
-            rel="preload"
-            as="style"
-            onload="
-                this.onload = null;
-                this.rel = 'stylesheet';
-            "
-            href="styles.css"
-        />
-        <noscript><link rel="stylesheet" href="styles.css" /></noscript>
+        <link rel="stylesheet" href="styles.css" />
     </head>
 
     <body>
@@ -119,6 +111,7 @@
                     <li><a href="#about">About</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#skills">Stack</a></li>
+                    <li><a href="#github">GitHub</a></li>
                     <li><a href="#leetcode">LeetCode</a></li>
                     <li><a href="#interests">Interests</a></li>
                     <li><a href="blog.html">Blog</a></li>
@@ -171,7 +164,7 @@
                                 >View Projects</a
                             >
                             <a class="button button-ghost" href="#leetcode"
-                                >LeetCode Submissions (<span id="lcHeroSolved">78</span>)</a
+                                >LeetCode Solved (<span data-stat="lc-total">156</span>)</a
                             >
                         </div>
                     </div>
@@ -286,7 +279,7 @@
                             </p>
                             <p>
                                 When I'm not writing ML pipelines or designing cloud APIs with FastAPI and Firestore,
-                                I solve algorithmic challenges on LeetCode (<strong id="lcAboutSolved">78+ solved</strong> as <em>Programmer_Sid</em>),
+                                I solve algorithmic challenges on LeetCode (<strong><span data-stat="lc-total">156</span> solved</strong> as <em>Programmer_Sid</em>),
                                 explore new architectures, and contribute to open-source software.
                             </p>
                         </div>
@@ -299,7 +292,7 @@
                                 >
                             </div>
                             <div class="stat-card">
-                                <span class="stat-number">77+</span>
+                                <span class="stat-number" data-stat="lc-total">156</span>
                                 <span class="stat-label"
                                     >LeetCode problems solved as Programmer_Sid</span
                                 >
@@ -405,6 +398,14 @@
                                     aria-label="CineMind on GitHub"
                                     >GitHub Repo</a
                                 >
+                                <a
+                                    class="tiny-link"
+                                    href="assets/projects/cinemind.webp"
+                                    data-shot="CineMind listing films similar to Inception, including Cypher, Cube, The Prestige, Minority Report and Memento, each with the reason it matched"
+                                    data-caption="Real results for Inception. Match % is scaled within each list. Posters from TMDB."
+                                    aria-label="See CineMind running"
+                                    >See it running</a
+                                >
                             </div>
                         </article>
 
@@ -439,6 +440,14 @@
                                     rel="noreferrer"
                                     aria-label="Documind on GitHub"
                                     >GitHub Repo</a
+                                >
+                                <a
+                                    class="tiny-link"
+                                    href="assets/projects/documind.webp"
+                                    data-shot="Documind analysing a three-page PDF, showing word statistics, a predicted Technology category and extracted keywords"
+                                    data-caption="A sample PDF: statistics, predicted category and keywords."
+                                    aria-label="See Documind running"
+                                    >See it running</a
                                 >
                             </div>
                         </article>
@@ -521,78 +530,94 @@
                         <h2>Tools I use to move from notebook to product.</h2>
                     </div>
 
-                    <div class="skills-wrap">
-                        <div class="panel reveal">
-                            <h3>Core strengths</h3>
-
-                            <ul class="skill-list">
-                                <li class="skill-item">
-                                    <span class="skill-name">Python / ML</span>
-                                    <div
-                                        class="skill-bar"
-                                        role="progressbar"
-                                        aria-valuenow="88"
-                                        aria-valuemin="0"
-                                        aria-valuemax="100"
-                                        aria-label="Python and machine learning proficiency: 88%"
-                                    >
-                                        <span style="--level: 88%"></span>
-                                    </div>
-                                </li>
-
-                                <li class="skill-item">
-                                    <span class="skill-name">Data Structures</span>
-                                    <div
-                                        class="skill-bar"
-                                        role="progressbar"
-                                        aria-valuenow="78"
-                                        aria-valuemin="0"
-                                        aria-valuemax="100"
-                                        aria-label="Data structures & algorithms proficiency: 78%"
-                                    >
-                                        <span style="--level: 78%"></span>
-                                    </div>
-                                </li>
-
-                                <li class="skill-item">
-                                    <span class="skill-name">Databases (SQL/NoSQL)</span>
-                                    <div
-                                        class="skill-bar"
-                                        role="progressbar"
-                                        aria-valuenow="75"
-                                        aria-valuemin="0"
-                                        aria-valuemax="100"
-                                        aria-label="Database proficiency: 75%"
-                                    >
-                                        <span style="--level: 75%"></span>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="panel reveal delay-1">
-                            <h3>Working toolkit</h3>
-
-                            <div
-                                class="tool-cloud"
-                                aria-label="Tools and technologies"
-                            >
+                    <div class="panel toolkit reveal">
+                        <div class="toolkit-group">
+                            <h3>ML & data</h3>
+                            <div class="tool-cloud">
                                 <span>Python</span>
                                 <span>Scikit-learn</span>
                                 <span>NumPy</span>
                                 <span>Pandas</span>
+                            </div>
+                        </div>
+                        <div class="toolkit-group">
+                            <h3>Backend & APIs</h3>
+                            <div class="tool-cloud">
                                 <span>FastAPI</span>
-                                <span>Streamlit</span>
-                                <span>Flet</span>
+                                <span>REST APIs</span>
+                                <span>Pydantic</span>
+                            </div>
+                        </div>
+                        <div class="toolkit-group">
+                            <h3>Databases</h3>
+                            <div class="tool-cloud">
                                 <span>Google Cloud Firestore</span>
                                 <span>MySQL</span>
                                 <span>MongoDB</span>
-                                <span>REST APIs</span>
-                                <span>Pydantic</span>
+                            </div>
+                        </div>
+                        <div class="toolkit-group">
+                            <h3>Apps & tooling</h3>
+                            <div class="tool-cloud">
+                                <span>Streamlit</span>
+                                <span>Flet</span>
                                 <span>Git</span>
                                 <span>Docker</span>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GitHub Section -->
+            <section id="github">
+                <div class="shell">
+                    <div class="section-heading reveal">
+                        <p class="kicker">Open Source</p>
+                        <h2>My GitHub, day by day.</h2>
+                    </div>
+
+                    <div class="gh-stats reveal">
+                        <div class="stat-card">
+                            <span class="stat-number" data-stat="gh-total">79</span>
+                            <span class="stat-label">Contributions in the past year</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" data-stat="gh-active">15</span>
+                            <span class="stat-label">Days active</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" data-stat="gh-streak">4</span>
+                            <span class="stat-label">Longest streak, in days</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" data-stat="gh-best">21</span>
+                            <span class="stat-label">Most contributions in one day</span>
+                        </div>
+                    </div>
+
+                    <div class="hm-card reveal delay-1">
+                        <div class="hm-card-header">
+                            <div class="hm-card-brand">
+                                <svg width="24" height="24" viewBox="0 0 16 16" fill="#fff" aria-hidden="true">
+                                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+                                </svg>
+                                <h3 class="hm-card-title">GitHub Contributions</h3>
+                            </div>
+                            <div class="hm-card-meta">
+                                <span data-stat="gh-active-label">15 active days</span>
+                                <span aria-hidden="true">·</span>
+                                <span data-stat="gh-total-label">79 contributions</span>
+                                <a
+                                    class="tiny-link"
+                                    href="https://github.com/s1ddharth2006"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    >@s1ddharth2006</a
+                                >
+                            </div>
+                        </div>
+                        <div data-heatmap="github"></div>
                     </div>
                 </div>
             </section>
@@ -615,7 +640,7 @@
                                 </p>
 
                                 <div class="leetcode-metric-hero">
-                                    <span class="leetcode-big-num" id="lcTotal">78</span>
+                                    <span class="leetcode-big-num" data-stat="lc-total">156</span>
                                     <span class="leetcode-big-label">Problems Solved</span>
                                 </div>
                             </div>
@@ -644,11 +669,11 @@
                                     <div class="diff-bar-track">
                                         <div
                                             class="diff-bar-fill easy"
-                                            id="lcEasyBar"
-                                            style="width: 86%"
+                                            data-bar="lc-easy"
+                                            style="width: 71%"
                                         ></div>
                                     </div>
-                                    <span class="diff-count" id="lcEasyCount">69</span>
+                                    <span class="diff-count" data-stat="lc-easy">110</span>
                                 </div>
 
                                 <div class="difficulty-row">
@@ -656,11 +681,11 @@
                                     <div class="diff-bar-track">
                                         <div
                                             class="diff-bar-fill medium"
-                                            id="lcMediumBar"
-                                            style="width: 36%"
+                                            data-bar="lc-medium"
+                                            style="width: 27%"
                                         ></div>
                                     </div>
-                                    <span class="diff-count" id="lcMediumCount">9</span>
+                                    <span class="diff-count" data-stat="lc-medium">42</span>
                                 </div>
 
                                 <div class="difficulty-row">
@@ -668,11 +693,11 @@
                                     <div class="diff-bar-track">
                                         <div
                                             class="diff-bar-fill hard"
-                                            id="lcHardBar"
-                                            style="width: 0%"
+                                            data-bar="lc-hard"
+                                            style="width: 3%"
                                         ></div>
                                     </div>
-                                    <span class="diff-count" id="lcHardCount">0</span>
+                                    <span class="diff-count" data-stat="lc-hard">4</span>
                                 </div>
                             </div>
 
@@ -690,36 +715,26 @@
                         </div>
                     </div>
 
-                    <!-- LeetCode Submissions Heatmap Card (Matching Reference Image) -->
-                    <div class="leetcode-submissions-card reveal delay-2">
-                        <div class="lc-card-header">
-                            <div class="lc-card-brand">
-                                <div class="lc-logo-icon" aria-hidden="true">
+                    <!-- LeetCode Submissions Heatmap Card -->
+                    <div class="hm-card reveal delay-2">
+                        <div class="hm-card-header">
+                            <div class="hm-card-brand">
+                                <div class="hm-logo" aria-hidden="true">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                                         <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 4.818 3.868 5.84 5.84 0 0 0 3.618-.595l3.518-2.222a1.374 1.374 0 0 0-.74-2.529H9.42a1.374 1.374 0 0 0 0 2.748h2.008l-2.732 1.726a3.17 3.17 0 0 1-1.97.324 3.208 3.208 0 0 1-2.607-2.094 3.018 3.018 0 0 1-.19-.553 2.784 2.784 0 0 1-.033-1.282 2.87 2.87 0 0 1 .66-1.144l3.567-3.818 4.79-5.127a1.375 1.375 0 0 0-.97-2.356z" fill="#FFA116"/>
                                         <path d="M9.833 10.903a1.374 1.374 0 1 0 0 2.748h7.493a1.374 1.374 0 0 0 0-2.748H9.833z" fill="#FFA116"/>
                                     </svg>
                                 </div>
-                                <h3 class="lc-card-title">LeetCode Submissions</h3>
+                                <h3 class="hm-card-title">LeetCode Submissions</h3>
                             </div>
-                            <div class="lc-card-meta">
-                                <span id="lcActiveDays">28 active days</span>
-                                <span>·</span>
-                                <span>Past year activity</span>
+                            <div class="hm-card-meta">
+                                <span data-stat="lc-active-label">63 active days</span>
+                                <span aria-hidden="true">·</span>
+                                <span data-stat="lc-submissions-label">529 submissions</span>
                             </div>
                         </div>
 
-                        <div class="lc-heatmap-container" id="lcHeatmapContainer" aria-label="LeetCode submission activity grid">
-                            <div class="lc-heatmap-grid" id="lcHeatmapGrid"></div>
-                        </div>
-
-                        <div class="lc-scroll-bar-wrap">
-                            <button class="lc-arrow-btn" id="lcScrollLeft" aria-label="Scroll left">◀</button>
-                            <div class="lc-scroll-track" id="lcScrollTrack">
-                                <div class="lc-scroll-thumb" id="lcScrollThumb"></div>
-                            </div>
-                            <button class="lc-arrow-btn" id="lcScrollRight" aria-label="Scroll right">▶</button>
-                        </div>
+                        <div data-heatmap="leetcode"></div>
                     </div>
                 </div>
             </section>
@@ -790,37 +805,29 @@
                     <div class="blog-grid">
                         <article class="post reveal">
                             <div>
-                                <time datetime="2026-08-18">Aug 18, 2026</time>
-                                <h3>
-                                    Can AI Understand Tanglish?
-                                </h3>
-                                <p>
-                                    Exploring Tamil-English code switching: investigating tokenization challenges, mixed script semantics, and how models handle transliterated colloquial expressions.
-                                </p>
+                                <time datetime="2026-12-25">Dec 25, 2026</time>
+                                <h3>Reading My LeetCode Heatmap</h3>
+                                <p>What a year of green squares says about how I practise, and how this site keeps the grid up to date by itself.</p>
                             </div>
-                            <a
-                                class="tiny-link"
-                                href="blog.html"
-                                >Read note</a
-                            >
+                            <a class="tiny-link" href="posts/reading-my-leetcode-heatmap.html" aria-label="Read note: Reading My LeetCode Heatmap">Read note</a>
                         </article>
 
                         <article class="post reveal delay-1">
                             <div>
-                                <time datetime="2026-05-24">May 24, 2026</time>
-                                <h3>
-                                    Building Documind: Document Intelligence Without Heavy LLMs
-                                </h3>
-                                <p>
-                                    How to leverage scikit-learn pipelines, TF-IDF vector search,
-                                    and PyMuPDF to extract, classify, and search complex documents cleanly.
-                                </p>
+                                <time datetime="2026-12-25">Dec 25, 2026</time>
+                                <h3>Inside CineMind: Recommending Movies With TF-IDF</h3>
+                                <p>How 4,803 films become vectors, why the director counts twice, and how every match explains itself.</p>
                             </div>
-                            <a
-                                class="tiny-link"
-                                href="blog.html"
-                                >Read note</a
-                            >
+                            <a class="tiny-link" href="posts/inside-cinemind.html" aria-label="Read note: Inside CineMind: Recommending Movies With TF-IDF">Read note</a>
+                        </article>
+
+                        <article class="post reveal delay-2">
+                            <div>
+                                <time datetime="2026-08-18">Aug 18, 2026</time>
+                                <h3>Can AI Understand Tanglish?</h3>
+                                <p>Why Tamil typed in English letters trips up language models, and how MozhiAI approaches it.</p>
+                            </div>
+                            <a class="tiny-link" href="posts/can-ai-understand-tanglish.html" aria-label="Read note: Can AI Understand Tanglish?">Read note</a>
                         </article>
                     </div>
 
@@ -878,31 +885,20 @@
             </div>
         </footer>
 
-        <!-- Heatmap Floating Tooltip -->
-        <div class="lc-tooltip" id="lcTooltip"></div>
+        <dialog class="shot-dialog" id="shotDialog" aria-label="Project screenshot">
+            <img alt="" width="1028" height="572" />
+            <div class="shot-bar">
+                <p></p>
+                <button class="menu-button" type="button">Close</button>
+            </div>
+        </dialog>
 
+        <script src="js/site.js"></script>
+        <script src="js/heatmap.js"></script>
+        <script src="data/github-data.js"></script>
         <script src="data/leetcode-data.js"></script>
+        <script src="js/stats.js"></script>
         <script>
-            const menuButton = document.getElementById("menuButton");
-            const navLinks = document.getElementById("navLinks");
-
-            menuButton.addEventListener("click", () => {
-                const isOpen = navLinks.classList.toggle("open");
-                menuButton.setAttribute("aria-expanded", String(isOpen));
-                menuButton.textContent = isOpen ? "Close" : "Menu";
-            });
-
-            navLinks.querySelectorAll("a").forEach((link) => {
-                link.addEventListener("click", () => {
-                    navLinks.classList.remove("open");
-                    menuButton.setAttribute("aria-expanded", "false");
-                    menuButton.textContent = "Menu";
-                });
-            });
-
-            document.getElementById("year").textContent =
-                new Date().getFullYear();
-
             // Typewriter Animation for Hero Eyebrow
             const typewriterWords = [
                 "SOFTWARE DEVELOPER",
@@ -951,316 +947,23 @@
                 }
             }
 
-            const blogLinks = document.querySelectorAll('a[href="blog.html"]');
+            // Project screenshots open in a dialog; without JS the link opens the image itself
+            const shotDialog = document.getElementById("shotDialog");
+            const shotImage = shotDialog.querySelector("img");
 
-            if (!prefersReducedMotion) {
-                blogLinks.forEach((blogLink) => {
-                    blogLink.addEventListener("click", (event) => {
-                        if (
-                            event.metaKey ||
-                            event.ctrlKey ||
-                            event.shiftKey ||
-                            event.altKey ||
-                            event.button !== 0
-                        ) {
-                            return;
-                        }
-
-                        event.preventDefault();
-                        sessionStorage.setItem("fromIndexToBlog", "true");
-                        document.body.classList.add("page-exit");
-
-                        window.setTimeout(() => {
-                            window.location.href = blogLink.href;
-                        }, 340);
-                    });
+            document.querySelectorAll("[data-shot]").forEach((link) => {
+                link.addEventListener("click", (event) => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    shotImage.src = link.href;
+                    shotImage.alt = link.dataset.shot;
+                    shotDialog.querySelector("p").textContent = link.dataset.caption;
+                    shotDialog.showModal();
                 });
-
-                if (document.documentElement.classList.contains("from-blog")) {
-                    requestAnimationFrame(() => {
-                        document.documentElement.classList.add("page-entered");
-                    });
-                }
-            }
-
-            window.addEventListener("pageshow", () => {
-                if (!prefersReducedMotion) {
-                    requestAnimationFrame(() => {
-                        document.body.classList.remove("page-exit");
-                        document.documentElement.classList.add("page-entered");
-                    });
-                }
             });
-
-            const revealItems = document.querySelectorAll(".reveal");
-
-            const revealObserver = new IntersectionObserver(
-                (entries) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add("visible");
-                            revealObserver.unobserve(entry.target);
-                        }
-                    });
-                },
-                { threshold: 0.16 },
-            );
-
-            revealItems.forEach((item) => revealObserver.observe(item));
-
-            // Verified submission calendar from LeetCode GraphQL for Programmer_Sid
-            const leetcodeCalendar = {
-                "1768867200": 14, "1768953600": 24, "1769126400": 12, "1769385600": 7,
-                "1772496000": 7,  "1776988800": 3,  "1785628800": 2,  "1786320000": 6,
-                "1786406400": 9,  "1786579200": 3,  "1786665600": 2,  "1786752000": 6,
-                "1786838400": 1,  "1786924800": 3,  "1787097600": 6,  "1787184000": 26,
-                "1787356800": 4,  "1787702400": 15, "1787788800": 24, "1787875200": 1,
-                "1787961600": 9,  "1788134400": 18, "1788220800": 15, "1788307200": 19,
-                "1788393600": 2,  "1788480000": 3,  "1788566400": 2,  "1788825600": 4
-            };
-
-            function renderLeetCodeHeatmap(calData) {
-                const grid = document.getElementById("lcHeatmapGrid");
-                if (!grid) return;
-                grid.innerHTML = "";
-
-                const dateCountMap = {};
-                for (const [ts, count] of Object.entries(calData)) {
-                    const d = new Date(parseInt(ts, 10) * 1000);
-                    const ymd = d.toISOString().split("T")[0];
-                    dateCountMap[ymd] = (dateCountMap[ymd] || 0) + count;
-                }
-
-                // Render 52 full weeks (364 days), ending on the upcoming Saturday of current week
-                const now = new Date();
-                const dayOfWeek = now.getUTCDay(); // 0 is Sunday, 6 is Saturday
-                const daysUntilSaturday = 6 - dayOfWeek;
-                const endDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + daysUntilSaturday));
-                const totalDays = 52 * 7;
-                const startDate = new Date(endDate.getTime() - (totalDays - 1) * 86400000);
-                const tooltip = document.getElementById("lcTooltip");
-
-                for (let i = 0; i < totalDays; i++) {
-                    const current = new Date(startDate.getTime() + i * 86400000);
-                    const ymd = current.toISOString().split("T")[0];
-                    const count = dateCountMap[ymd] || 0;
-
-                    let level = 0;
-                    if (count >= 15) level = 4;
-                    else if (count >= 7) level = 3;
-                    else if (count >= 3) level = 2;
-                    else if (count >= 1) level = 1;
-
-                    const dot = document.createElement("div");
-                    dot.className = `lc-dot level-${level}`;
-                    dot.setAttribute("data-date", ymd);
-                    dot.setAttribute("data-count", count);
-
-                    dot.addEventListener("mouseenter", () => {
-                        const dateText = current.toLocaleDateString("en-US", {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                            timeZone: "UTC"
-                        });
-                        tooltip.textContent = `${count} submission${count === 1 ? "" : "s"} on ${dateText}`;
-                        tooltip.style.opacity = "1";
-                        const rect = dot.getBoundingClientRect();
-                        tooltip.style.left = `${rect.left + rect.width / 2}px`;
-                        tooltip.style.top = `${rect.top - 6}px`;
-                    });
-
-                    dot.addEventListener("mouseleave", () => {
-                        tooltip.style.opacity = "0";
-                    });
-
-                    grid.appendChild(dot);
-                }
-
-                // Scroll synchronization
-                const container = document.getElementById("lcHeatmapContainer");
-                const thumb = document.getElementById("lcScrollThumb");
-                const track = document.getElementById("lcScrollTrack");
-                const btnLeft = document.getElementById("lcScrollLeft");
-                const btnRight = document.getElementById("lcScrollRight");
-                const scrollBarWrap = document.querySelector(".lc-scroll-bar-wrap");
-
-                function updateThumb() {
-                    const maxScroll = container.scrollWidth - container.clientWidth;
-                    if (maxScroll <= 2) {
-                        if (scrollBarWrap) scrollBarWrap.style.display = "none";
-                        thumb.style.width = "100%";
-                        thumb.style.left = "0%";
-                        return;
-                    }
-                    if (scrollBarWrap) scrollBarWrap.style.display = "flex";
-                    const visibleRatio = container.clientWidth / container.scrollWidth;
-                    const thumbWidthPct = Math.max(20, visibleRatio * 100);
-                    const scrollPct = container.scrollLeft / maxScroll;
-                    const maxThumbLeft = 100 - thumbWidthPct;
-                    thumb.style.width = `${thumbWidthPct}%`;
-                    thumb.style.left = `${scrollPct * maxThumbLeft}%`;
-                }
-
-                container.addEventListener("scroll", updateThumb);
-                window.addEventListener("resize", updateThumb);
-
-                btnLeft.addEventListener("click", () => {
-                    container.scrollBy({ left: -140, behavior: "smooth" });
-                });
-
-                btnRight.addEventListener("click", () => {
-                    container.scrollBy({ left: 140, behavior: "smooth" });
-                });
-
-                track.addEventListener("click", (e) => {
-                    if (e.target === thumb) return;
-                    const rect = track.getBoundingClientRect();
-                    const clickRatio = (e.clientX - rect.left) / rect.width;
-                    const maxScroll = container.scrollWidth - container.clientWidth;
-                    container.scrollTo({ left: clickRatio * maxScroll, behavior: "smooth" });
-                });
-
-                // Dragging thumb support
-                let isThumbDragging = false;
-                let dragStartX, dragStartScroll;
-                thumb.addEventListener("mousedown", (e) => {
-                    isThumbDragging = true;
-                    dragStartX = e.clientX;
-                    dragStartScroll = container.scrollLeft;
-                    document.body.style.userSelect = "none";
-                });
-                window.addEventListener("mousemove", (e) => {
-                    if (!isThumbDragging) return;
-                    const deltaX = e.clientX - dragStartX;
-                    const trackWidth = track.clientWidth;
-                    const maxScroll = container.scrollWidth - container.clientWidth;
-                    container.scrollLeft = dragStartScroll + (deltaX / trackWidth) * container.scrollWidth;
-                });
-                window.addEventListener("mouseup", () => {
-                    if (isThumbDragging) {
-                        isThumbDragging = false;
-                        document.body.style.userSelect = "";
-                    }
-                });
-
-                // Drag to scroll heatmap directly
-                let isGridDragging = false;
-                let gridStartX, gridScrollStart;
-                container.addEventListener("mousedown", (e) => {
-                    isGridDragging = true;
-                    gridStartX = e.pageX - container.offsetLeft;
-                    gridScrollStart = container.scrollLeft;
-                });
-                window.addEventListener("mousemove", (e) => {
-                    if (!isGridDragging) return;
-                    e.preventDefault();
-                    const x = e.pageX - container.offsetLeft;
-                    container.scrollLeft = gridScrollStart - (x - gridStartX) * 1.5;
-                });
-                window.addEventListener("mouseup", () => {
-                    isGridDragging = false;
-                });
-
-                // Auto-scroll to the right to focus on recent active submissions
-                requestAnimationFrame(() => {
-                    container.scrollLeft = container.scrollWidth;
-                    updateThumb();
-                });
-            }
-
-            // Apply unified data payload to all DOM elements and heatmap
-            function applyLeetCodeData(data) {
-                if (!data || data.totalSolved === undefined) return;
-
-                const totalEl = document.getElementById("lcTotal");
-                if (totalEl) totalEl.textContent = data.totalSolved;
-
-                const heroEl = document.getElementById("lcHeroSolved");
-                if (heroEl) heroEl.textContent = data.totalSolved;
-
-                const aboutEl = document.getElementById("lcAboutSolved");
-                if (aboutEl) aboutEl.textContent = `${data.totalSolved}+ solved`;
-
-                const easyEl = document.getElementById("lcEasyCount");
-                if (easyEl) easyEl.textContent = data.easySolved;
-
-                const medEl = document.getElementById("lcMediumCount");
-                if (medEl) medEl.textContent = data.mediumSolved;
-
-                const hardEl = document.getElementById("lcHardCount");
-                if (hardEl) hardEl.textContent = data.hardSolved;
-
-                const easyPct = Math.min(100, Math.round((data.easySolved / 80) * 100));
-                const medPct = Math.min(100, Math.round((data.mediumSolved / 25) * 100));
-                const hardPct = Math.min(100, Math.round((data.hardSolved / 10) * 100));
-
-                const easyBar = document.getElementById("lcEasyBar");
-                if (easyBar) easyBar.style.width = easyPct + "%";
-
-                const medBar = document.getElementById("lcMediumBar");
-                if (medBar) medBar.style.width = medPct + "%";
-
-                const hardBar = document.getElementById("lcHardBar");
-                if (hardBar) hardBar.style.width = hardPct + "%";
-
-                let activeDays = data.activeDays;
-                let cal = data.submissionCalendar;
-                if (typeof cal === "string") {
-                    try { cal = JSON.parse(cal); } catch (e) {}
-                }
-                if (!activeDays && cal) {
-                    activeDays = Object.keys(cal).length;
-                }
-                const activeDaysEl = document.getElementById("lcActiveDays");
-                if (activeDaysEl && activeDays) {
-                    activeDaysEl.textContent = `${activeDays} active days`;
-                }
-
-                if (cal && Object.keys(cal).length > 0) {
-                    renderLeetCodeHeatmap(cal);
-                }
-            }
-
-            // 1. Initialize immediately with embedded dataset
-            renderLeetCodeHeatmap(leetcodeCalendar);
-
-            // 2. Multi-layer live synchronization
-            (async function syncLeetCodeData() {
-                // Tier A: Check if static JS data exists (works even via file:/// protocol)
-                if (window.LEETCODE_STATIC_DATA) {
-                    applyLeetCodeData(window.LEETCODE_STATIC_DATA);
-                }
-
-                // Tier B: Fetch local data/leetcode.json (cached GitHub Actions output)
-                try {
-                    const res = await fetch("data/leetcode.json?t=" + Date.now());
-                    if (res.ok) {
-                        const localData = await res.json();
-                        applyLeetCodeData(localData);
-                    }
-                } catch (e) {
-                    // Falls back gracefully on file:/// or network drop
-                }
-
-                // Tier C: Fetch live real-time stats directly from public CORS API
-                try {
-                    const controller = new AbortController();
-                    const timeoutId = setTimeout(() => controller.abort(), 5000);
-                    const liveRes = await fetch("https://leetcode-api-faisalshohag.vercel.app/Programmer_Sid", {
-                        signal: controller.signal
-                    });
-                    clearTimeout(timeoutId);
-                    if (liveRes.ok) {
-                        const liveData = await liveRes.json();
-                        if (liveData && liveData.totalSolved) {
-                            applyLeetCodeData(liveData);
-                        }
-                    }
-                } catch (e) {
-                    // Gracefully keep cached data if external API is unreachable
-                }
-            })();
+            shotDialog.addEventListener("click", (event) => {
+                if (event.target === shotDialog || event.target.closest("button")) shotDialog.close();
+            });
         </script>
     </body>
 </html>
