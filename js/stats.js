@@ -52,11 +52,13 @@
     }
 
     const { plural } = window.Heatmap;
+    const year = new Date().getFullYear();
 
     track("github", "contribution", {
         bundled: window.GITHUB_STATIC_DATA,
         file: "data/github.json",
-        live: "https://github-contributions-api.jogruber.de/v4/s1ddharth2006?y=last",
+        // Whole calendar years, because "y=last" stops at the UTC date and misses the morning in India.
+        live: `https://github-contributions-api.jogruber.de/v4/s1ddharth2006?y=${year - 1}&y=${year}`,
         normalize(raw) {
             if (!Array.isArray(raw.contributions) || !raw.contributions.length) return null;
             const days = {};

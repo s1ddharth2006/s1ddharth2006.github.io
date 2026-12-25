@@ -22,11 +22,16 @@
         return count >= 1 ? 1 : 0;
     }
 
+    /* Today on the visitor's own calendar, as a UTC midnight so day arithmetic stays exact. */
+    function todayUtc() {
+        const now = new Date();
+        return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
     /* The grid covers 53 Sunday-to-Saturday weeks, ending with the current one. */
     function windowStart() {
-        const now = new Date();
-        const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-        return today - (now.getUTCDay() + (WEEKS - 1) * 7) * DAY_MS;
+        const today = todayUtc();
+        return today - (new Date(today).getUTCDay() + (WEEKS - 1) * 7) * DAY_MS;
     }
 
     /* days: { "YYYY-MM-DD": { count, level? } } */
@@ -154,7 +159,7 @@
 
         function render(days) {
             const start = windowStart();
-            const today = toYmd(new Date());
+            const today = toYmd(new Date(todayUtc()));
             const dots = document.createDocumentFragment();
             const monthStarts = [{ week: 0, date: new Date(start) }];
 

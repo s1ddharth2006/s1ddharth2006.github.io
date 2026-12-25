@@ -16,7 +16,7 @@ import os
 import re
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 USERNAME = "s1ddharth2006"
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
@@ -54,9 +54,9 @@ def parse_graph(html: str) -> list:
             "level": int(attrs["data-level"]),
         })
 
-    headline = re.search(r"([\d,]+)\s+contributions?\s+in the last year", html)
+    headline = re.search(r"([\d,]+)\s+contributions?\s+in (?:the last year|\d{4})\b", html)
     if not headline:
-        raise ValueError("yearly total not found in GitHub's markup")
+        raise ValueError("total not found in GitHub's markup")
     expected = int(headline.group(1).replace(",", ""))
     actual = sum(day["count"] for day in days)
     if actual != expected:
@@ -64,12 +64,34 @@ def parse_graph(html: str) -> list:
     return days
 
 
+def add_today(days: list, fetch_year) -> list:
+    """The rolling graph stops at today's UTC date, but commits are filed under the
+    author's own date, which in India starts 5.5 hours earlier. The calendar-year
+    graph already holds that day, so take any newer active days from it."""
+    ahead = (datetime.now(timezone.utc) + timedelta(hours=14)).strftime("%Y-%m-%d")
+    newest = max(day["date"] for day in days)
+    if ahead <= newest:
+        return days
+    try:
+        year = fetch_year(ahead[:4])
+    except Exception as e:
+        print(f"Could not check for newer days: {e!r}", file=sys.stderr)
+        return days
+    return days + [day for day in year if newest < day["date"] <= ahead and day["count"] > 0]
+
+
 def fetch_from_github() -> list:
-    return parse_graph(get(GRAPH_URL))
+    return add_today(
+        parse_graph(get(GRAPH_URL)),
+        lambda year: parse_graph(get(f"{GRAPH_URL}?from={year}-01-01&to={year}-12-31")),
+    )
 
 
 def fetch_from_fallback() -> list:
-    return json.loads(get(FALLBACK_URL))["contributions"]
+    return add_today(
+        json.loads(get(FALLBACK_URL))["contributions"],
+        lambda year: json.loads(get(FALLBACK_URL.replace("y=last", f"y={year}")))["contributions"],
+    )
 
 
 def fetch_days() -> list:
