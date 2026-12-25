@@ -1907,6 +1907,14 @@ section {
     color: var(--muted);
 }
 
+.article-poster {
+    display: block;
+    width: min(100%, 420px);
+    height: auto;
+    margin-top: 32px;
+    border-radius: 12px;
+}
+
 .article-body {
     margin-top: 40px;
     padding-top: 12px;
