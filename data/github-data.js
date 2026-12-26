@@ -3,7 +3,7 @@ window.GITHUB_STATIC_DATA = {
   "username": "s1ddharth2006",
   "totalContributions": 82,
   "activeDays": 16,
-  "lastUpdated": "2026-12-25T21:14:15Z",
+  "lastUpdated": "2026-12-26T03:39:21Z",
   "contributions": [
     {
       "date": "2025-12-23",
@@ -83,7 +83,7 @@ window.GITHUB_STATIC_DATA = {
     {
       "date": "2026-12-26",
       "count": 3,
-      "level": 3
+      "level": 2
     }
   ]
 };
