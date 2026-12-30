@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+        <title>CodeViz: Watching Python Run, Line by Line — Siddharth C</title>
+        <meta name="description" content="Paste some Python and see every step as a picture. How it records a program, plays it backwards, and keeps your code in your browser." />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="Siddharth C" />
+        <meta name="theme-color" content="#0b0a09" />
+        <link rel="canonical" href="https://s1ddharth2006.github.io/posts/watching-python-run.html" />
+
+        <!-- Open Graph -->
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content="CodeViz: Watching Python Run, Line by Line — Siddharth C" />
+        <meta property="og:description" content="Paste some Python and see every step as a picture. How it records a program, plays it backwards, and keeps your code in your browser." />
+        <meta property="og:url" content="https://s1ddharth2006.github.io/posts/watching-python-run.html" />
+        <meta property="og:image" content="https://s1ddharth2006.github.io/apple-touch-icon.png" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+        <script>
+            document.documentElement.classList.add("js");
+            if (sessionStorage.getItem("pageTransition")) {
+                document.documentElement.classList.add("page-entering");
+                sessionStorage.removeItem("pageTransition");
+            }
+        </script>
+        <link rel="stylesheet" href="../styles.css" />
+    </head>
+
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-header">
+            <nav class="nav shell" aria-label="Primary navigation">
+                <a href="../index.html" class="brand" aria-label="Home">
+                    <span class="brand-mark" aria-hidden="true">
+                        <img
+                            src="../assets/brand-logo.webp"
+                            alt="Siddharth C"
+                            width="38"
+                            height="38"
+                            loading="eager"
+                        />
+                    </span>
+                    <span>Siddharth C</span>
+                </a>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#projects">Projects</a></li>
+                    <li><a href="../index.html#skills">Stack</a></li>
+                    <li><a href="../index.html#github">GitHub</a></li>
+                    <li><a href="../index.html#leetcode">LeetCode</a></li>
+                    <li><a href="../index.html#interests">Interests</a></li>
+                    <li><a class="active" href="../blog.html">Blog</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a
+                        class="resume-mini"
+                        href="../files/siddharth-c-resume.pdf"
+                        download="Siddharth-C-Resume.pdf"
+                        >Resume ↓</a
+                    >
+                    <button
+                        class="menu-button"
+                        id="menuButton"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="navLinks"
+                    >
+                        Menu
+                    </button>
+                </div>
+            </nav>
+        </header>
+        <main id="main">
+            <article class="shell article">
+                <a class="article-back" href="../blog.html">← All notes</a>
+                <p class="article-meta"><time datetime="2026-12-31">Dec 31, 2026</time></p>
+                <h1>CodeViz: Watching Python Run, Line by Line</h1>
+                <p class="article-lede">Paste some Python and see every step as a picture. How it records a program, plays it backwards, and keeps your code in your browser.</p>
+                <div class="featured-meta">
+                    <span class="tag">Build Logs</span>
+                </div>
+
+                <img
+                    class="article-shot"
+                    src="../assets/blog/codeviz.webp"
+                    alt="CodeViz part way through a binary search: the code on the left, the list drawn as boxes with left, mid and right markers, and the call stack, output and timeline below"
+                    width="1600"
+                    height="1000"
+                />
+
+                <div class="article-body">
+<p><a href="https://s1ddharth2006.github.io/codeviz/" target="_blank" rel="noreferrer">CodeViz</a> runs your Python one line at a time and draws what each line does. Lists become rows of boxes, linked lists become arrows, and trees and graphs look the way they do on a whiteboard. You can step forwards, step backwards, or drag along a timeline. There’s nothing to install.</p>
+
+<h2>Record first, then play</h2>
+<p>A normal program only moves forwards, so “go back one step” sounds hard. CodeViz avoids the problem. It runs the whole program once and saves a snapshot before every line. After that, playing it is just moving through a list of snapshots, and backwards is as easy as forwards.</p>
+<p>The recorder uses <code>sys.settrace</code>, the hook that Python debuggers use. Each snapshot is a copy, so a later change can’t alter an earlier step. Only the first 2,000 steps are recorded, which keeps a runaway loop from filling the browser’s memory.</p>
+
+<h2>Python without a server</h2>
+<p>Running strangers’ code on a server is risky, so CodeViz never does it. The code runs in your own browser, using Pyodide, which is Python compiled to WebAssembly.</p>
+<p>It’s locked down there too. The code runs in a separate worker inside a sandboxed frame, with a security policy that only lets it download Pyodide’s own files. A program from a shared link can’t send your data anywhere, and it waits for you to press Run.</p>
+
+<h2>Knowing what to draw</h2>
+<p>The recorder only sees values. It has to work out what they mean:</p>
+<ul>
+    <li><strong>Pointers come from the source.</strong> If the code says <code>nums[mid]</code>, then <code>mid</code> points into <code>nums</code>, so a marker appears under that box.</li>
+    <li><strong>Shapes come from the links.</strong> An object with a <code>next</code> is a linked list. One with a <code>left</code> and a <code>right</code> is a tree.</li>
+    <li><strong>Watching changes nothing.</strong> The recorder never calls your <code>__repr__</code> or <code>__eq__</code>, so a program behaves the same whether or not it’s being watched.</li>
+</ul>
+
+<h2>Predict, then find out why</h2>
+<p>You can say what a program will print before you run it. If you’re wrong, CodeViz tries to find the misunderstanding behind your answer, such as thinking that <code>range(5)</code> includes 5.</p>
+<p>It doesn’t guess. It rewrites the program to work the way you might have imagined and runs that version. Only if it prints exactly what you said does it tell you that was the mix-up.</p>
+
+<h2>Where it falls short</h2>
+<ul>
+    <li><strong>The time and space figures for your own code are a guess.</strong> On 30 programs it had never seen, the first version got 26 of the times and 25 of the spaces right.</li>
+    <li><strong>The browser sets limits.</strong> Threads, internet requests and windows such as <code>tkinter</code> don’t work.</li>
+    <li><strong>Only some things get a picture.</strong> Anything it doesn’t recognise is shown as text.</li>
+</ul>
+<p>There are 69 ready-made programs to start with, from binary search to N queens. <a href="https://s1ddharth2006.github.io/codeviz/" target="_blank" rel="noreferrer">Try it in your browser</a>, or read the code on <a href="https://github.com/s1ddharth2006/codeviz" target="_blank" rel="noreferrer">GitHub</a>.</p>
+                </div>
+
+                <nav class="article-next" aria-label="More notes">
+                    <a class="tiny-link" href="../blog.html">← All notes</a>
+                    <a class="tiny-link" href="out-of-order.html">Next: HOO-AH →</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="footer">
+            <div class="shell">
+                <p>© <span id="year"></span> Built by Siddharth C</p>
+                <p>Intelligent Systems · Python & ML</p>
+            </div>
+        </footer>
+
+        <script src="../js/site.js"></script>
+    </body>
+</html>

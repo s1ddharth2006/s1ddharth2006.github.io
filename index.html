@@ -143,8 +143,8 @@
                 <div class="shell hero-grid">
                     <div class="hero-copy-block reveal">
                         <div class="eyebrow">
-                            <span class="pulse" aria-hidden="true"></span>
-                            <span class="typewriter-text" id="typewriterText">SOFTWARE DEVELOPER</span><span class="typewriter-cursor" aria-hidden="true"></span>
+                            <span class="sr-only">Software developer, software engineer and AI/ML engineer</span>
+                            <span aria-hidden="true"><span id="typedRole">Software Developer</span><span class="caret"></span></span>
                         </div>
 
                         <h1>
@@ -286,7 +286,7 @@
 
                         <div class="about-stats reveal delay-1">
                             <div class="stat-card">
-                                <span class="stat-number">5+</span>
+                                <span class="stat-number">6+</span>
                                 <span class="stat-label"
                                     >Projects shipped — conversational AI, ML pipelines & cloud systems</span
                                 >
@@ -336,6 +336,48 @@
                                 <div class="project-meta">
                                     <span class="project-index">P/001</span>
                                     <div class="tag-row">
+                                        <span class="tag">Python</span>
+                                        <span class="tag">JavaScript</span>
+                                        <span class="tag">Pyodide</span>
+                                        <span class="tag">Django</span>
+                                        <span class="tag">Algorithms</span>
+                                    </div>
+                                </div>
+
+                                <h3>CodeViz: Python, Line by Line</h3>
+                                <p>
+                                    Paste your own Python and watch it run one line at a time, forwards or backwards.
+                                    Lists, linked lists, trees, graphs and heaps are drawn as they change, and every
+                                    step is explained in plain words. Predict what a program prints, race two algorithms,
+                                    or open one of 69 ready-made programs. Your code runs in your browser, never on a server.
+                                </p>
+                            </div>
+
+                            <div class="project-links">
+                                <a
+                                    class="tiny-link"
+                                    href="https://s1ddharth2006.github.io/codeviz/"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    aria-label="Open the CodeViz live demo"
+                                    >Live demo</a
+                                >
+                                <a
+                                    class="tiny-link"
+                                    href="https://github.com/s1ddharth2006/codeviz"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    aria-label="CodeViz on GitHub"
+                                    >GitHub Repo</a
+                                >
+                            </div>
+                        </article>
+
+                        <article class="project-card reveal delay-1">
+                            <div>
+                                <div class="project-meta">
+                                    <span class="project-index">P/002</span>
+                                    <div class="tag-row">
                                         <span class="tag">Conversational AI</span>
                                         <span class="tag">Emergent AI</span>
                                         <span class="tag">Tamil NLP</span>
@@ -366,10 +408,10 @@
                             </div>
                         </article>
 
-                        <article class="project-card reveal delay-1">
+                        <article class="project-card reveal delay-2">
                             <div>
                                 <div class="project-meta">
-                                    <span class="project-index">P/002</span>
+                                    <span class="project-index">P/003</span>
                                     <div class="tag-row">
                                         <span class="tag">NLP</span>
                                         <span class="tag">TF-IDF</span>
@@ -409,10 +451,10 @@
                             </div>
                         </article>
 
-                        <article class="project-card reveal delay-2">
+                        <article class="project-card reveal delay-3">
                             <div>
                                 <div class="project-meta">
-                                    <span class="project-index">P/003</span>
+                                    <span class="project-index">P/004</span>
                                     <div class="tag-row">
                                         <span class="tag">Machine Learning</span>
                                         <span class="tag">PyMuPDF</span>
@@ -452,10 +494,10 @@
                             </div>
                         </article>
 
-                        <article class="project-card reveal delay-3">
+                        <article class="project-card reveal delay-1">
                             <div>
                                 <div class="project-meta">
-                                    <span class="project-index">P/004</span>
+                                    <span class="project-index">P/005</span>
                                     <div class="tag-row">
                                         <span class="tag">FastAPI</span>
                                         <span class="tag">Google Cloud</span>
@@ -486,10 +528,10 @@
                             </div>
                         </article>
 
-                        <article class="project-card reveal delay-1">
+                        <article class="project-card reveal delay-2">
                             <div>
                                 <div class="project-meta">
-                                    <span class="project-index">P/005</span>
+                                    <span class="project-index">P/006</span>
                                     <div class="tag-row">
                                         <span class="tag">Python</span>
                                         <span class="tag">Flet</span>
@@ -805,6 +847,15 @@
                     <div class="blog-grid">
                         <article class="post reveal">
                             <div>
+                                <time datetime="2026-12-31">Dec 31, 2026</time>
+                                <h3>CodeViz: Watching Python Run, Line by Line</h3>
+                                <p>Paste some Python and see every step as a picture. How it records a program, plays it backwards, and keeps your code in your browser.</p>
+                            </div>
+                            <a class="tiny-link" href="posts/watching-python-run.html" aria-label="Read note: CodeViz: Watching Python Run, Line by Line">Read note</a>
+                        </article>
+
+                        <article class="post reveal delay-1">
+                            <div>
                                 <time datetime="2026-12-25">Dec 25, 2026</time>
                                 <h3>Reading My LeetCode Heatmap</h3>
                                 <p>What a year of green squares says about how I practise, and how this site keeps the grid up to date by itself.</p>
@@ -812,22 +863,13 @@
                             <a class="tiny-link" href="posts/reading-my-leetcode-heatmap.html" aria-label="Read note: Reading My LeetCode Heatmap">Read note</a>
                         </article>
 
-                        <article class="post reveal delay-1">
+                        <article class="post reveal delay-2">
                             <div>
                                 <time datetime="2026-12-25">Dec 25, 2026</time>
                                 <h3>Inside CineMind: Recommending Movies With TF-IDF</h3>
                                 <p>How 4,803 films become vectors, why the director counts twice, and how every match explains itself.</p>
                             </div>
                             <a class="tiny-link" href="posts/inside-cinemind.html" aria-label="Read note: Inside CineMind: Recommending Movies With TF-IDF">Read note</a>
-                        </article>
-
-                        <article class="post reveal delay-2">
-                            <div>
-                                <time datetime="2026-08-18">Aug 18, 2026</time>
-                                <h3>Can AI Understand Tanglish?</h3>
-                                <p>Why Tamil typed in English letters trips up language models, and how MozhiAI approaches it.</p>
-                            </div>
-                            <a class="tiny-link" href="posts/can-ai-understand-tanglish.html" aria-label="Read note: Can AI Understand Tanglish?">Read note</a>
                         </article>
                     </div>
 
@@ -899,52 +941,31 @@
         <script src="data/leetcode-data.js"></script>
         <script src="js/stats.js"></script>
         <script>
-            // Typewriter Animation for Hero Eyebrow
-            const typewriterWords = [
-                "SOFTWARE DEVELOPER",
-                "SOFTWARE ENGINEER",
-                "AI/ML ENGINEER",
-            ];
-            const typewriterTextEl = document.getElementById("typewriterText");
-            const prefersReducedMotion = window.matchMedia(
-                "(prefers-reduced-motion: reduce)",
-            ).matches;
+            // The hero's role types itself in, waits, and types itself out
+            const roles = ["Software Developer", "Software Engineer", "AI/ML Engineer"];
+            const typedRole = document.getElementById("typedRole");
 
-            if (typewriterTextEl) {
-                if (prefersReducedMotion) {
-                    typewriterTextEl.textContent = typewriterWords[0];
-                } else {
-                    let wordIndex = 0;
-                    let charIndex = typewriterWords[0].length;
-                    let isDeleting = true;
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                const caret = typedRole.nextElementSibling;
+                const pause = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
-                    function runTypewriter() {
-                        const currentWord = typewriterWords[wordIndex];
-
-                        if (isDeleting) {
-                            charIndex--;
-                            typewriterTextEl.textContent = currentWord.substring(0, charIndex);
-                        } else {
-                            charIndex++;
-                            typewriterTextEl.textContent = currentWord.substring(0, charIndex);
+                (async () => {
+                    for (let i = 0; ; i = (i + 1) % roles.length) {
+                        await pause(2200);
+                        caret.classList.add("moving"); // Solid while typing, blinking while it rests
+                        for (let end = roles[i].length - 1; end >= 0; end--) {
+                            typedRole.textContent = roles[i].slice(0, end);
+                            await pause(32);
                         }
-
-                        let delay = isDeleting ? 45 : 85;
-
-                        if (!isDeleting && charIndex === currentWord.length) {
-                            delay = 1800;
-                            isDeleting = true;
-                        } else if (isDeleting && charIndex === 0) {
-                            isDeleting = false;
-                            wordIndex = (wordIndex + 1) % typewriterWords.length;
-                            delay = 350;
+                        await pause(260);
+                        const next = roles[(i + 1) % roles.length];
+                        for (let end = 1; end <= next.length; end++) {
+                            typedRole.textContent = next.slice(0, end);
+                            await pause(70);
                         }
-
-                        window.setTimeout(runTypewriter, delay);
+                        caret.classList.remove("moving");
                     }
-
-                    window.setTimeout(runTypewriter, 1800);
-                }
+                })();
             }
 
             // Project screenshots open in a dialog; without JS the link opens the image itself
