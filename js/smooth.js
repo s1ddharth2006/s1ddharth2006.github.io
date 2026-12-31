@@ -14,11 +14,14 @@
     let frame = 0;
     let last = 0;
     let glide = null;
+    let fade = null;
 
     function stop() {
         cancelAnimationFrame(frame);
         frame = 0;
         glide = null;
+        if (fade) fade.cancel();
+        fade = null;
     }
 
     function step(now) {
@@ -30,7 +33,7 @@
         let done;
         if (glide) {
             const t = Math.max(0, Math.min(1, (now - glide.start) / glide.time));
-            const eased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+            const eased = 1 - (1 - t ** 1.6) ** 3.2; // Moves at once, then settles gently
             pos = glide.from + (target - glide.from) * eased;
             done = t === 1;
         } else {
@@ -54,6 +57,39 @@
         frame = requestAnimationFrame(step);
     }
 
+    /* A long trip would have to draw every section it flies past, which stutters. So fade out,
+       move while nothing shows, and slide in at the other end. Both fades run off the main thread. */
+    const main = document.getElementById("main");
+    async function leap(after) {
+        const way = Math.sign(target - pos);
+        const play = (frames, options) => {
+            fade = main.animate(frames, { fill: "both", ...options });
+            return fade.finished;
+        };
+        try {
+            await play(
+                [{ opacity: 1 }, { opacity: 0, transform: `translateY(${way * -20}px)` }],
+                { duration: 140, easing: "ease-in" },
+            );
+            const out = fade;
+            window.scrollTo({ top: target, behavior: "instant" });
+            pos = target;
+            after();
+            // Let the new section draw while it is still invisible.
+            await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+            if (fade !== out) return;
+            const arrival = play(
+                [{ opacity: 0, transform: `translateY(${way * 36}px)` }, { opacity: 1, transform: "none" }],
+                { duration: 520, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+            );
+            out.cancel();
+            await arrival;
+            stop();
+        } catch (e) {
+            /* Interrupted by the reader: stop() has already put the page back. */
+        }
+    }
+
     /* Only a notched mouse wheel needs help. Trackpads start gently and are already smooth. */
     let lastWheel = 0;
     let isWheel = false;
@@ -72,11 +108,11 @@
                 Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
                 document.querySelector("dialog[open]")
             ) {
-                if (frame) stop();
+                if (frame || fade) stop();
                 return;
             }
             event.preventDefault();
-            if (glide) stop();
+            if (glide || fade) stop();
             if (!frame) target = pos = window.scrollY;
             target = clamp(target + event.deltaY * (event.deltaMode === 1 ? 33 : 1));
             run();
@@ -84,7 +120,7 @@
         { passive: false },
     );
     ["touchstart", "pointerdown", "keydown"].forEach((type) =>
-        window.addEventListener(type, () => frame && stop(), { passive: true }),
+        window.addEventListener(type, () => (frame || fade) && stop(), { passive: true }),
     );
 
     /* In-page links ease away, travel and settle. */
@@ -99,21 +135,18 @@
         pos = window.scrollY;
         target = id ? clamp(pos + section.getBoundingClientRect().top - NAV_GAP) : 0;
         const distance = Math.abs(target - pos);
-        glide = {
-            from: pos,
-            start: performance.now(),
-            time: Math.min(1300, 550 + distance * 0.16),
-            after() {
-                if (!id) return;
-                section.tabIndex = -1;
-                section.focus({ preventScroll: true });
-            },
+        const after = () => {
+            if (!id) return;
+            section.tabIndex = -1;
+            section.focus({ preventScroll: true });
         };
         try {
             history.pushState(null, "", id ? `#${id}` : location.pathname + location.search);
         } catch (e) {
             /* Some embedded frames refuse this; scrolling still works. */
         }
+        if (distance > window.innerHeight * 1.5) return leap(after);
+        glide = { from: pos, start: performance.now(), time: 420 + distance * 0.25, after };
         run();
     });
 

@@ -111,7 +111,7 @@
         }
 
         scroller.addEventListener("scroll", () => {
-            hideTooltip();
+            leave();
             updateThumb();
         });
         window.addEventListener("resize", updateThumb);
@@ -146,21 +146,93 @@
             drag = null;
         });
 
-        const onDot = (event) => {
-            const dot = event.target.closest("[data-tip]");
-            if (dot && !drag) showTooltip(dot);
-            else hideTooltip();
-        };
-        grid.addEventListener("mouseover", onDot);
-        grid.addEventListener("click", onDot);
-        grid.addEventListener("mouseleave", hideTooltip);
+        /* The squares are one drawing, not 371 elements, so the page scrolls past them freely.
+           A single real square, the cursor, stands in for whichever one is being pointed at. */
+        const GAP = 4;
+        const SIDE = 3; // Room around the drawing for the brightest squares to glow: the sides
+        const EDGE = 8; // match the padding outside, so nothing gets wider. Top and bottom have more.
+        const canvas = el("canvas", "hm-canvas");
+        const cursor = el("div", "hm-dot hm-cursor");
+        cursor.hidden = true;
+        grid.append(canvas, cursor);
+        const inks = [...legend.querySelectorAll(".hm-dot")].map((dot) => {
+            const { backgroundColor, borderTopColor, boxShadow } = getComputedStyle(dot);
+            return { fill: backgroundColor, line: borderTopColor, glow: boxShadow.match(/^(rgba?\([^)]*\)) 0px 0px (\d+)px/) };
+        });
+        let cells = [];
+        let size = 0;
+        const place = (i) => [Math.floor(i / 7) * (size + GAP), (i % 7) * (size + GAP)];
+
+        function draw() {
+            const width = grid.clientWidth;
+            if (!width) return;
+            size = (width - (WEEKS - 1) * GAP) / WEEKS;
+            const height = 7 * size + 6 * GAP;
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = Math.round((width + 2 * SIDE) * dpr);
+            canvas.height = Math.round((height + 2 * EDGE) * dpr);
+            canvas.style.height = `${height + 2 * EDGE}px`;
+            const ink = canvas.getContext("2d");
+            ink.scale(dpr, dpr);
+            ink.translate(SIDE, EDGE);
+            const square = (x, y, side, radius) => {
+                ink.beginPath();
+                if (ink.roundRect) ink.roundRect(x, y, side, side, radius);
+                else ink.rect(x, y, side, side);
+            };
+            cells.forEach((cell, i) => {
+                if (!cell) return;
+                const { fill, line, glow } = inks[cell.level];
+                const [x, y] = place(i);
+                ink.shadowColor = glow ? glow[1] : "transparent";
+                ink.shadowBlur = glow ? glow[2] * dpr : 0;
+                ink.fillStyle = fill;
+                square(x, y, size, 4);
+                ink.fill();
+                ink.shadowColor = "transparent";
+                ink.strokeStyle = line;
+                square(x + 0.5, y + 0.5, size - 1, 3.5);
+                ink.stroke();
+            });
+        }
+        let drawnWidth = 0;
+        new ResizeObserver(() => {
+            if (grid.clientWidth === drawnWidth) return;
+            drawnWidth = grid.clientWidth;
+            leave();
+            draw();
+        }).observe(grid);
+
+        function leave() {
+            cursor.hidden = true;
+            hideTooltip();
+        }
+        function point(event) {
+            const box = grid.getBoundingClientRect();
+            const step = size + GAP;
+            const [x, y] = [event.clientX - box.left, event.clientY - box.top];
+            const i = Math.floor(x / step) * 7 + Math.floor(y / step);
+            const cell = x >= 0 && y >= 0 && x % step <= size && y % step <= size && cells[i];
+            if (!cell || drag) return leave();
+            if (cursor.hidden || cursor.dataset.tip !== cell.tip) {
+                const [left, top] = place(i);
+                cursor.className = `hm-dot hm-cursor level-${cell.level}`;
+                cursor.dataset.tip = cell.tip;
+                Object.assign(cursor.style, { left: `${left}px`, top: `${top}px`, width: `${size}px` });
+                cursor.hidden = false;
+            }
+            showTooltip(cursor);
+        }
+        grid.addEventListener("mousemove", point);
+        grid.addEventListener("click", point);
+        grid.addEventListener("mouseleave", leave);
 
         let positioned = false;
 
         function render(days) {
             const start = windowStart();
             const today = toYmd(new Date(todayUtc()));
-            const dots = document.createDocumentFragment();
+            cells = [];
             const monthStarts = [{ week: 0, date: new Date(start) }];
 
             for (let i = 0; i < WEEKS * 7; i++) {
@@ -170,21 +242,20 @@
                 if (date.getUTCDate() === 1) monthStarts.push({ week: Math.floor(i / 7), date });
 
                 if (ymd > today && !day.count) {
-                    dots.append(el("div", "hm-dot future"));
+                    cells.push(null);
                     continue;
                 }
                 const level = day.level === undefined ? levelFor(day.count) : day.level;
-                const dot = el("div", `hm-dot level-${level}`);
                 const label = date.toLocaleDateString("en-US", {
                     month: "short",
                     day: "numeric",
                     year: "numeric",
                     timeZone: "UTC",
                 });
-                dot.dataset.tip = `${plural(day.count, noun)} on ${label}`;
-                dots.append(dot);
+                cells.push({ level, tip: `${plural(day.count, noun)} on ${label}` });
             }
-            grid.replaceChildren(dots);
+            leave();
+            draw();
 
             /* Skip labels that would collide with the next one or the right edge. */
             months.replaceChildren(

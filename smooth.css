@@ -11,6 +11,8 @@
 }
 .smooth {
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    /* smooth.js moves the page itself. This stops the browser gliding past everything on arrival from the blog. */
+    scroll-behavior: auto;
 }
 
 /* 2. Headings rise into place, word by word. */
