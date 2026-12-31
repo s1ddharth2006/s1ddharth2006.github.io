@@ -80,13 +80,14 @@
         </script>
 
         <script>
-            document.documentElement.classList.add("js");
+            document.documentElement.classList.add("js", "smooth");
             if (sessionStorage.getItem("pageTransition")) {
                 document.documentElement.classList.add("page-entering");
                 sessionStorage.removeItem("pageTransition");
             }
         </script>
         <link rel="stylesheet" href="styles.css?v=a5172af7" />
+        <link rel="stylesheet" href="smooth.css?v=57f9e5e6" />
     </head>
 
     <body>
@@ -944,6 +945,7 @@
             </div>
         </dialog>
 
+        <script src="js/smooth.js?v=70019dfa"></script>
         <script src="js/site.js"></script>
         <script src="js/heatmap.js"></script>
         <script src="data/github-data.js"></script>

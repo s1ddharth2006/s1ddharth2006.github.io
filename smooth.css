@@ -1,0 +1,188 @@
+/* Smooth layer: everything is scoped to html.smooth, so removing the class restores the original site. */
+
+/* 1. Cheaper frames. These blurs and the blended overlay were re-rendered on every scroll frame. */
+.smooth body::before {
+    mix-blend-mode: normal;
+    will-change: transform;
+}
+.smooth :is(.project-card, .panel, .stat-card, .post, .interest-strip, .lab-card) {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+.smooth {
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 2. Headings rise into place, word by word. */
+.smooth .split .w {
+    display: inline-block;
+    clip-path: inset(-0.15em -0.15em -0.26em);
+}
+.smooth .split .w > span {
+    display: inline-block;
+    transform: translateY(130%);
+    transition: transform 0.95s var(--ease-out);
+    transition-delay: calc(var(--i) * 55ms);
+}
+.smooth .visible .split .w > span {
+    transform: none;
+}
+
+/* The block itself holds still while its heading and children arrive. */
+.smooth.js .reveal {
+    transform: translateY(26px);
+    transition:
+        opacity 0.8s ease,
+        transform 1s var(--ease-out);
+}
+.smooth.js .reveal.visible {
+    transform: none;
+}
+.smooth.js .reveal:is(.hero-copy-block, .section-heading) {
+    opacity: 1;
+    transform: none;
+}
+.smooth.js .hero-copy-block > :not(h1),
+.smooth.js .section-heading > .kicker {
+    opacity: 0;
+    transition: opacity 0.9s ease 0.35s;
+}
+.smooth.js .visible.hero-copy-block > :not(h1),
+.smooth.js .section-heading.visible > .kicker {
+    opacity: 1;
+}
+
+/* 3. After a card has arrived, hovering it responds at once, in and out. */
+.smooth.js .reveal.settled,
+.smooth.js .reveal.settled:hover,
+.smooth .stat-card {
+    transition:
+        transform 0.5s var(--ease-out),
+        border-color 0.3s ease,
+        box-shadow 0.5s ease;
+    transition-delay: 0s;
+}
+
+/* 4. The blueprint grid lights up under the cursor. */
+@media (hover: hover) {
+    .smooth .project-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        --glow: 184, 255, 44;
+        background:
+            linear-gradient(rgba(var(--glow), 0.34) 1px, transparent 1px) 0 0 / 18px 18px,
+            linear-gradient(90deg, rgba(var(--glow), 0.34) 1px, transparent 1px) 0 0 / 18px 18px;
+        -webkit-mask: radial-gradient(circle 170px at var(--mx, 50%) var(--my, 50%), #000, transparent);
+        mask: radial-gradient(circle 170px at var(--mx, 50%) var(--my, 50%), #000, transparent);
+    }
+    .smooth .project-card:is(:nth-child(2), :nth-child(4))::before {
+        --glow: 96, 134, 255;
+    }
+    .smooth .project-card:is(:nth-child(3), :nth-child(6))::before {
+        --glow: 234, 112, 62;
+    }
+    .smooth .project-card:hover::before {
+        opacity: 0.8;
+    }
+}
+
+/* 5. One highlight glides along the navigation. */
+.nav-pill {
+    display: none;
+}
+@media (min-width: 1081px) {
+    .smooth .nav-links {
+        position: relative;
+    }
+    .smooth .nav-links a {
+        position: relative;
+        z-index: 1;
+    }
+    .smooth .nav-links a:is(:hover, .active) {
+        background: none;
+    }
+    .smooth .nav-pill {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        border-radius: 999px;
+        background: rgba(244, 239, 228, 0.08);
+        opacity: 0;
+        transition:
+            transform 0.55s var(--ease-out),
+            width 0.55s var(--ease-out),
+            opacity 0.3s ease;
+    }
+}
+
+/* 6. The clear signal: a pulse runs data > train > eval > ship. */
+.pulse {
+    display: none;
+}
+.smooth .pulse {
+    display: inline;
+    fill: none;
+    stroke-linecap: round;
+    stroke-width: 7;
+    stroke: #f4ffdc;
+    stroke-dasharray: 9 200;
+    stroke-dashoffset: 10;
+    opacity: 0;
+    animation: pulse-top 6s linear infinite;
+}
+.smooth .pulse.two {
+    stroke: var(--signal);
+    animation-name: pulse-bottom;
+}
+.smooth .node::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid var(--signal);
+    box-shadow: 0 0 22px rgba(184, 255, 44, 0.45);
+    opacity: 0;
+    animation: node-lit 6s ease-out infinite;
+    animation-delay: var(--at);
+}
+.smooth .node:nth-of-type(1) { --at: 0.25s; }
+.smooth .node:nth-of-type(2) { --at: 2.05s; }
+.smooth .node:nth-of-type(3) { --at: 3.65s; }
+.smooth .node:nth-of-type(4) { --at: 4.95s; }
+.smooth .signal-window:not(.live) :is(.pulse, .node::after),
+.smooth .signal-window:not(.live) .node::after {
+    animation-play-state: paused;
+}
+@keyframes pulse-top {
+    0% { stroke-dashoffset: 9; opacity: 0; }
+    3% { opacity: 1; }
+    38% { opacity: 1; }
+    42%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes pulse-bottom {
+    0%, 46% { stroke-dashoffset: 9; opacity: 0; }
+    49% { opacity: 1; }
+    88% { opacity: 1; }
+    92%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes node-lit {
+    0% { opacity: 0; }
+    3% { opacity: 1; }
+    22%, 100% { opacity: 0; }
+}
+
+.smooth section:focus {
+    outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .smooth .pulse,
+    .smooth .node::after {
+        display: none;
+    }
+}
