@@ -23,13 +23,14 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
         <script>
-            document.documentElement.classList.add("js");
+            document.documentElement.classList.add("js", "smooth");
             if (sessionStorage.getItem("pageTransition")) {
                 document.documentElement.classList.add("page-entering");
                 sessionStorage.removeItem("pageTransition");
             }
         </script>
         <link rel="stylesheet" href="styles.css?v=a5172af7" />
+        <link rel="stylesheet" href="smooth.css?v=473f8461" />
     </head>
 
     <body>
@@ -83,7 +84,7 @@
         <main id="main">
             <section class="blog-hero">
                 <div class="shell">
-                    <h1>Notes from building <span>AI systems.</span></h1>
+                    <h1 class="reveal blog-title">Notes from building <span>AI systems.</span></h1>
 
                     <p class="blog-intro">
                         Short writeups on the projects I build, the models inside
@@ -95,7 +96,7 @@
 
             <section class="featured">
                 <div class="shell">
-                    <article class="featured-card">
+                    <article class="featured-card reveal">
                         <div>
                             <span class="post-label">Featured Note</span>
                             <h2>Reading My LeetCode Heatmap</h2>
@@ -119,7 +120,7 @@
 
             <section class="blog-section">
                 <div class="shell">
-                    <div class="section-top">
+                    <div class="section-top reveal">
                         <div>
                             <p class="kicker">All Notes</p>
                             <h2>Latest writing.</h2>
@@ -137,7 +138,7 @@
                     </div>
 
                     <div class="blog-grid" id="postGrid">
-                        <article class="post" data-categories="Build Logs">
+                        <article class="post reveal" data-categories="Build Logs">
                             <div>
                                 <time datetime="2026-12-31">Dec 31, 2026</time>
                                 <h3>CodeViz: Watching Python Run, Line by Line</h3>
@@ -150,7 +151,7 @@
                             </div>
                         </article>
 
-                        <article class="post" data-categories="Movies">
+                        <article class="post reveal delay-1" data-categories="Movies">
                             <div>
                                 <time datetime="2026-12-25">Dec 25, 2026</time>
                                 <h3>HOO-AH</h3>
@@ -163,7 +164,7 @@
                             </div>
                         </article>
 
-                        <article class="post" data-categories="LeetCode|Build Logs">
+                        <article class="post reveal" data-categories="LeetCode|Build Logs">
                             <div>
                                 <time datetime="2026-12-25">Dec 25, 2026</time>
                                 <h3>Reading My LeetCode Heatmap</h3>
@@ -176,7 +177,7 @@
                             </div>
                         </article>
 
-                        <article class="post" data-categories="ML|NLP|Build Logs">
+                        <article class="post reveal delay-1" data-categories="ML|NLP|Build Logs">
                             <div>
                                 <time datetime="2026-12-25">Dec 25, 2026</time>
                                 <h3>Inside CineMind: Recommending Movies With TF-IDF</h3>
@@ -189,7 +190,7 @@
                             </div>
                         </article>
 
-                        <article class="post" data-categories="AI|NLP">
+                        <article class="post reveal" data-categories="AI|NLP">
                             <div>
                                 <time datetime="2026-08-18">Aug 18, 2026</time>
                                 <h3>Can AI Understand Tanglish?</h3>
@@ -202,7 +203,7 @@
                             </div>
                         </article>
 
-                        <article class="post" data-categories="ML|NLP|Build Logs">
+                        <article class="post reveal delay-1" data-categories="ML|NLP|Build Logs">
                             <div>
                                 <time datetime="2026-05-24">May 24, 2026</time>
                                 <h3>Building Documind: Document Intelligence Without Heavy LLMs</h3>
@@ -220,7 +221,7 @@
 
             <section class="newsletter">
                 <div class="shell">
-                    <div class="newsletter-card">
+                    <div class="newsletter-card reveal">
                         <h2>Want to talk about a build?</h2>
                         <p>Questions, corrections and ideas about any of these notes are welcome.</p>
 
@@ -246,6 +247,7 @@
             </div>
         </footer>
 
+        <script src="js/smooth.js?v=170ae9ff"></script>
         <script src="js/site.js"></script>
         <script src="js/heatmap.js"></script>
         <script src="data/github-data.js"></script>
@@ -256,6 +258,8 @@
             const filters = document.querySelectorAll(".filter");
             const posts = document.querySelectorAll("#postGrid .post");
 
+            posts.forEach((post, i) => (post.style.viewTransitionName = `post-${i}`));
+
             filters.forEach((filter) => {
                 filter.addEventListener("click", () => {
                     const category = filter.textContent.trim();
@@ -263,10 +267,15 @@
                         other.classList.toggle("active", other === filter);
                         other.setAttribute("aria-pressed", String(other === filter));
                     });
-                    posts.forEach((post) => {
-                        const categories = post.dataset.categories.split("|");
-                        post.hidden = category !== "All" && !categories.includes(category);
-                    });
+                    const show = () =>
+                        posts.forEach((post) => {
+                            const categories = post.dataset.categories.split("|");
+                            post.hidden = category !== "All" && !categories.includes(category);
+                        });
+                    // Cards glide to their new places where the browser can do that
+                    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                    if (document.startViewTransition && !still) document.startViewTransition(show);
+                    else show();
                 });
             });
 

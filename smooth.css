@@ -5,7 +5,7 @@
     mix-blend-mode: normal;
     will-change: transform;
 }
-.smooth :is(.project-card, .panel, .stat-card, .post, .interest-strip, .lab-card) {
+.smooth :is(.project-card, .panel, .stat-card, .post, .interest-strip, .lab-card, .featured-card) {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 }
@@ -24,8 +24,12 @@
     transition: transform 0.95s var(--ease-out);
     transition-delay: calc(var(--i) * 55ms);
 }
-.smooth .visible .split .w > span {
+.smooth :is(.visible .split, .visible.split) .w > span {
     transform: none;
+}
+/* The blog's title colours every span inside it, so words take the colour around them. */
+.smooth .blog-hero h1 :is(.w, .w > span) {
+    color: inherit;
 }
 
 /* The block itself holds still while its heading and children arrive. */
@@ -38,7 +42,7 @@
 .smooth.js .reveal.visible {
     transform: none;
 }
-.smooth.js .reveal:is(.hero-copy-block, .section-heading) {
+.smooth.js .reveal:is(.hero-copy-block, .section-heading, .split, .blog-title) {
     opacity: 1;
     transform: none;
 }
@@ -50,6 +54,30 @@
 .smooth.js .visible.hero-copy-block > :not(h1),
 .smooth.js .section-heading.visible > .kicker {
     opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Titles at the top wait for their words, or show by themselves if the script never comes. */
+    .smooth :is(.hero h1, .blog-hero h1, .article > h1):not(.split) {
+        animation: await-words 2s step-end;
+    }
+    /* The rest of a page's opening fades in just behind its title. */
+    .smooth :is(.blog-intro, .article > :not(h1)) {
+        animation: arrive 0.9s ease 0.3s backwards;
+    }
+    ::view-transition-group(*) {
+        animation-duration: 0.5s;
+        animation-timing-function: var(--ease-out);
+    }
+    .smooth .site-header {
+        view-transition-name: site-header;
+    }
+}
+@keyframes await-words {
+    from { visibility: hidden; }
+}
+@keyframes arrive {
+    from { opacity: 0; }
 }
 
 /* 3. After a card has arrived, hovering it responds at once, in and out. */

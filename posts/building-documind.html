@@ -23,13 +23,14 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
         <script>
-            document.documentElement.classList.add("js");
+            document.documentElement.classList.add("js", "smooth");
             if (sessionStorage.getItem("pageTransition")) {
                 document.documentElement.classList.add("page-entering");
                 sessionStorage.removeItem("pageTransition");
             }
         </script>
         <link rel="stylesheet" href="../styles.css?v=a5172af7" />
+        <link rel="stylesheet" href="../smooth.css?v=473f8461" />
     </head>
 
     <body>
@@ -136,6 +137,7 @@
             </div>
         </footer>
 
+        <script src="../js/smooth.js?v=170ae9ff"></script>
         <script src="../js/site.js"></script>
     </body>
 </html>

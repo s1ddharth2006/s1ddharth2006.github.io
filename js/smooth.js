@@ -118,7 +118,12 @@
     });
 
     /* ---- Headings, split into words. The text itself is unchanged. ---- */
-    document.querySelectorAll(".hero h1, .section-heading h2, .contact-card h2").forEach((heading) => {
+    // A note's headings stand alone, so each one reveals itself (site.js runs next and watches them).
+    document.querySelectorAll(".article > h1, .article-body h2").forEach((heading) => heading.classList.add("reveal"));
+    const headings =
+        ".hero h1, .section-heading h2, .contact-card h2, .blog-hero h1, .featured-card h2, " +
+        ".section-top h2, .newsletter-card h2, .article > h1, .article-body h2";
+    document.querySelectorAll(headings).forEach((heading) => {
         let index = 0;
         const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
         const texts = [];
@@ -192,6 +197,8 @@
     });
     new MutationObserver(movePill).observe(list, { subtree: true, attributeFilter: ["class"] });
     window.addEventListener("resize", movePill);
+    movePill(); // On the blog the active link never changes, so place it now and again once fonts settle
+    if (document.fonts) document.fonts.ready.then(movePill);
 
     /* ---- Model Lab signal ---- */
     const lab = document.querySelector(".signal-window");
